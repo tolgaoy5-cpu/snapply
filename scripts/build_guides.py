@@ -514,8 +514,8 @@ GUIDES = [
 <p>Your CV contains personal data. Before using any tool, read where your data is stored, whether it is used to train AI models, and how to delete it.</p>
 <p class="fine">Snapply is one of these tools: it fills UK application forms from your CV and saved answers, never submits for you, and never fills equality or other sensitive questions on its own. You review every page.</p>
 """),
-    ('ai-cover-letter-uk', 'Using AI to write a cover letter — without making things up',
-     'How to use AI for a UK cover letter safely: give it your real CV and the advert, then check every claim.',
+    ('ai-cover-letter-uk', 'AI cover letter (UK): write one from your real CV, safely',
+     'How to use an AI cover letter generator for UK jobs without making things up: give it your real CV and the advert, then check every claim. Free guide.',
      """
 <p>AI tools can draft a cover letter in seconds. The risk is that they <b>invent things</b>: a team you never led, a qualification you do not have, numbers that sound impressive but are not yours. Recruiters notice, and it can come up at interview.</p>
 <h2>A safer way to use AI</h2>
