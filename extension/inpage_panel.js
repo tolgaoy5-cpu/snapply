@@ -21,7 +21,7 @@
   const looksLikeJob=()=>{try{
     if(JOBBY.test(location.href+' '+document.title))return true;
     if(JOBBY.test([...document.querySelectorAll('h1,h2,h3,legend')].slice(0,30).map(h=>h.innerText).join(' ')))return true;
-    return [...document.querySelectorAll('input[type=file]')].some(f=>JOBBY.test(`${f.id} ${f.name} ${f.closest('div,section,fieldset')?.innerText||''}`));
+    return window.SnapplyDeep.all('input[type=file]').some(f=>JOBBY.test(`${f.id} ${f.name} ${f.closest('div,section,fieldset')?.innerText||''}`));
   }catch(_){return false}};
   chrome.runtime.onMessage.addListener(m=>{if(m.type==='SNAPPLY_FORM_IN_FRAME'&&!opened)openPanel(detectNow(),!looksLikeJob())});
   (function waitForForm(){

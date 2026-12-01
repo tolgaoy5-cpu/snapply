@@ -112,7 +112,7 @@ function containerLabelPQ(el){
       }
     }
     // A lone required checkbox ("I consent…", "I confirm…") is a yes/no question the user answers.
-    for(const cb of document.querySelectorAll('input[type="checkbox"]')){
+    for(const cb of window.SnapplyDeep.all('input[type="checkbox"]')){
       if(!visible(cb)||!(cb.required||cb.getAttribute('aria-required')==='true'))continue;
       if(cb.name&&document.querySelectorAll(`input[type="checkbox"][name="${CSS.escape(cb.name)}"]`).length>1)continue;
       // One box of a group ("tick all that apply", each box with its own name) belongs to that group's question.
@@ -122,7 +122,7 @@ function containerLabelPQ(el){
     }
     // Radio groups (Workday and generic), grouped by name, labelled by their fieldset legend.
     const groups={};
-    for(const r of document.querySelectorAll('input[type="radio"]')){if(visible(r)&&r.name)(groups[r.name]=groups[r.name]||[]).push(r)}
+    for(const r of window.SnapplyDeep.all('input[type="radio"]')){if(visible(r)&&r.name)(groups[r.name]=groups[r.name]||[]).push(r)}
     for(const [name,radios] of Object.entries(groups)){
       const label=groupLabel(radios[0]);if(!label)continue;
       if(!isWorkday()&&PROFILE_KEYS.has(canonical(label,radios[0]))&&!isQuestionSentence(label))continue;
@@ -131,7 +131,7 @@ function containerLabelPQ(el){
     // Native checkbox groups ("Pronouns", "Tick all that apply"): several boxes sharing one name.
     // Boxes belong together when they share a name, or (Ashby: each box named after its option) a fieldset/group.
     const checks={};const boxKey=new Map();let n=0;
-    for(const c of document.querySelectorAll('input[type="checkbox"]')){
+    for(const c of window.SnapplyDeep.all('input[type="checkbox"]')){
       if(!visible(c))continue;
       const sameName=c.name&&document.querySelectorAll(`input[type="checkbox"][name="${CSS.escape(c.name)}"]`).length>1;
       const group=c.closest('fieldset,[role="group"]');

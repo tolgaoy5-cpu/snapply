@@ -12,7 +12,7 @@ const FIELD_RULES=[
 ];
 function visible(el){const s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&el.offsetParent!==null}
 function structuralHelper(el){if(el.matches('.select2-focusser,.select2-input,.select2-offscreen'))return true;return !!(window.JobCopilotGreenhouse?.isGreenhouse?.()&&window.JobCopilotGreenhouse?.isReactSelectHelper?.(el))}
-function semanticElements(){return [...document.querySelectorAll('input,select,textarea')].filter(visible).filter(el=>!el.disabled&&!structuralHelper(el))}
+function semanticElements(){return window.SnapplyDeep.all('input,select,textarea').filter(visible).filter(el=>!el.disabled&&!structuralHelper(el))}
 // The caption of the question a control sits in, for forms whose labels are not linked to the
 // control (Lever custom questions, many hand-built forms): nearest question container's label text.
 // A container holding several separate questions (often the whole form) has no single caption.
@@ -538,11 +538,11 @@ chrome.runtime.onMessage.addListener((m,_s,send)=>{
     if(visible.length)return visible;
     // Drag-and-drop upload areas (TalentLink and others) keep a hidden file input whose id names
     // the CV slot ("upload_attached_resume_13") while the visible label just says "upload file".
-    const named=[...document.querySelectorAll('input[type="file"]')]
+    const named=window.SnapplyDeep.all('input[type="file"]')
       .filter(el=>/resume|(^|[^a-z])cv([^a-z]|$)|curriculum/i.test(`${el.id} ${el.name} ${el.className} ${el.parentElement?.innerText||''} ${window.SnapplyDocuments?.slotText?.(el)||''}`)&&!/cover/i.test(`${el.id} ${el.name}`));
     if(named.length===1)return named;
     // A page with a single upload control that asks for a CV ("Upload your CV", "Browse") is the CV slot.
-    const files=[...document.querySelectorAll('input[type="file"]')];
+    const files=window.SnapplyDeep.all('input[type="file"]');
     // Its id, name and heading count too: on Greenhouse, once the CV is attached only the "Attach" button of
     // the cover letter (id="cover_letter") is left, and it must not become the CV slot.
     if(files.length===1&&!/cover|certificate|transcript|portfolio|photo/i.test(`${textFor(files[0])} ${files[0].id} ${files[0].name} ${window.SnapplyDocuments?.slotText?.(files[0])||''}`)&&/\b(cv|resume|résumé|curriculum vitae)\b/i.test(document.body.innerText||''))return files;
@@ -550,7 +550,7 @@ chrome.runtime.onMessage.addListener((m,_s,send)=>{
     // file input as its actual React change target. Require that exact structure
     // and a unique file input before assigning a user-requested saved CV.
     if(window.JobCopilotAdapterRegistry?.detect?.()!=='WORKDAY')return [];
-    const all=[...document.querySelectorAll('input[type="file"]')];
+    const all=window.SnapplyDeep.all('input[type="file"]');
     if(all.length!==1)return [];
     const el=all[0];
     if(el.getAttribute('data-automation-id')!=='file-upload-input-ref'||
@@ -626,7 +626,7 @@ chrome.runtime.onMessage.addListener((m,_s,send)=>{
     let inputs=semanticElements().filter(el=>el.tagName==='INPUT'&&el.type==='file')
       .filter(el=>coverLetterish(el)&&!/resume|\bcv\b/i.test(`${el.id} ${el.name}`));
     if(!inputs.length&&isWorkday()){
-      const all=[...document.querySelectorAll('input[type="file"]')];
+      const all=window.SnapplyDeep.all('input[type="file"]');
       const el=all.length===1?all[0]:null;
       const headings=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')];
       const start=headings.find(h=>/resume\s*\/\s*cover\s*letter/i.test(h.textContent||''));
@@ -744,7 +744,7 @@ chrome.runtime.onMessage.addListener((m,_s,send)=>{
     return {ok:el.files.length===docs.length};
   }
   function attachDocuments(library){
-    const slots=[...document.querySelectorAll('input[type="file"]')].map(el=>({el,category:categoryOf(el)}));
+    const slots=window.SnapplyDeep.all('input[type="file"]').map(el=>({el,category:categoryOf(el)}));
     const results=[];
     for(const [category] of CATEGORIES){
       if(category==='cv'||category==='cover_letter')continue;
@@ -767,7 +767,7 @@ chrome.runtime.onMessage.addListener((m,_s,send)=>{
   window.SnapplyDocuments={categoryOf,attachDocuments,slotText};
   chrome.runtime.onMessage.addListener((m,_s,send)=>{
     if(m.type==='ATTACH_DOCUMENTS'){try{send(attachDocuments(m.documents||[]))}catch(e){send({ok:false,error:e.message})}}
-    if(m.type==='DOCUMENT_SLOTS'){const all=[...document.querySelectorAll('input[type="file"]')];
+    if(m.type==='DOCUMENT_SLOTS'){const all=window.SnapplyDeep.all('input[type="file"]');
       send({slots:all.map(categoryOf),details:all.map(el=>({category:categoryOf(el),label:headingFor(el),filled:!!el.files?.length}))})}
   });
 })();

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Easy apply - Visual Merchandiser - Acme (web components, like SmartRecruiters)</title></head>
+<body>
+<h1>Easy Apply</h1>
+<h2>Personal information</h2>
+<!-- Each control lives in its own open shadow root, with its label inside, as SmartRecruiters' spl-input does. -->
+<script>
+class SplInput extends HTMLElement{
+  connectedCallback(){
+    const r=this.attachShadow({mode:'open'});const id=this.id;
+    r.innerHTML=`<label for="${id}">${this.getAttribute('label')}${this.hasAttribute('required')?'*':''}</label>
+      <input id="${id}" type="${this.getAttribute('type')||'text'}" autocomplete="${this.getAttribute('autocomplete')||''}" ${this.hasAttribute('required')?'aria-required="true"':''}>`;
+  }
+}
+customElements.define('spl-input',SplInput);
+class SplDropzone extends HTMLElement{
+  connectedCallback(){const r=this.attachShadow({mode:'open'});r.innerHTML=`<label for="cv">Resume (CV)</label><input id="cv" type="file" accept=".pdf,.doc,.docx">`;}
+}
+customElements.define('spl-dropzone',SplDropzone);
+</script>
+<spl-dropzone></spl-dropzone>
+<spl-input id="first-name-input" label="First name" autocomplete="given-name" required></spl-input>
+<spl-input id="last-name-input" label="Last name" autocomplete="family-name" required></spl-input>
+<spl-input id="email-input" label="Email" type="email" autocomplete="email" required></spl-input>
+<spl-input id="phone-input" label="Phone number" type="tel" required></spl-input>
+<spl-input id="linkedin-input" label="LinkedIn"></spl-input>
+<button type="button">Next</button>
+</body></html>

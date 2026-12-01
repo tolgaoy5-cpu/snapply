@@ -102,7 +102,7 @@
   document.addEventListener('input', onEvent, true);
 
   function fillable() {
-    return [...document.querySelectorAll('input,select,textarea')].filter(el => {
+    return window.SnapplyDeep.all('input,select,textarea').filter(el => {
       if (/^(hidden|submit|button|reset|image|file|password)$/i.test(el.type || '') || el.disabled || el.readOnly) return false;
       if (el.type === 'radio' || el.type === 'checkbox') return false;
       const r = el.getBoundingClientRect();
