@@ -8,8 +8,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / 'site'
 BASE = 'https://snapply.co.uk'
-UPDATED = '16 November 2026'
-DATE_ISO = '2026-11-16'
+UPDATED = '1 December 2026'
+DATE_ISO = '2026-12-01'
 
 GUIDES = [
     ('nhs-supporting-statement', 'How to write an NHS supporting statement',
@@ -558,6 +558,86 @@ GUIDES = [
 <p>NHS forms ask for every job with dates and reasons for leaving, and they check gaps. Make dates match your CV and explain gaps briefly (<a href="employment-gaps">explaining gaps</a>).</p>
 <h2>5. Apply to several trusts, tailored</h2>
 <p>Posts close early when they get many applications, so apply promptly. Tailor the supporting information to each trust’s values and person specification rather than pasting the same text. Repeated sections like employment history and education are the same every time — Snapply can fill those on NHS Jobs and TRAC from your CV so you can spend your time on the supporting statement. Check each section and submit it yourself.</p>
+"""),
+    ('retail-job-application', 'How to apply for retail jobs in the UK',
+     'What retail employers look for on an application form, how to show customer service without retail experience, and how to answer availability questions.',
+     """
+<p>Shop, supermarket and store jobs usually use short online application forms. Many ask the same things: your details, availability, right to work, recent jobs and a few questions about customer service.</p>
+<h2>1. Be clear about your availability</h2>
+<p>Retail rotas often include evenings, weekends and seasonal peaks. Many forms ask which days and hours you can work. Give an honest, specific answer — it is one of the first things a store manager checks.</p>
+<h2>2. Show customer service with real examples</h2>
+<p>You do not need shop experience. Helping people in hospitality, volunteering, sport, school or caring for someone all count. Pick one example and describe what you did and how it helped (see <a href="star-method-competency-questions">the STAR method</a>).</p>
+<h2>3. Mention reliability</h2>
+<p>Managers want people who turn up on time and cover shifts. If you have a good attendance record, a previous job you held for a long time, or responsibility for opening or closing, say so.</p>
+<h2>4. Common questions</h2>
+<ul>
+<li><b>Why do you want to work here?</b> Something specific about the shop or its products, not just “I need a job” (<a href="why-do-you-want-this-job">how to answer</a>).</li>
+<li><b>Right to work:</b> answer accurately; you will be asked for proof (<a href="right-to-work-questions">guide</a>).</li>
+<li><b>References:</b> a previous manager, teacher or volunteer coordinator (<a href="job-references-uk">guide</a>).</li>
+</ul>
+<h2>5. Apply to several stores</h2>
+<p>Store roles fill quickly, especially before Christmas. Apply early and to several employers. Snapply can fill your details, work history and the answers you have saved from your CV, so each extra application takes minutes; you check every page and press submit yourself.</p>
+"""),
+    ('warehouse-job-application', 'Warehouse job applications: what to put',
+     'How to fill in warehouse and logistics job applications: shifts, physical requirements, safety and the questions most forms ask.',
+     """
+<p>Warehouse, picking, packing and delivery roles are often advertised through employers’ own sites and recruitment agencies. Forms are usually short, but they screen hard on a few points.</p>
+<h2>1. Shifts and travel</h2>
+<p>Many warehouses run early, late, night or rotating shifts, and some sites are outside town centres. Say which shifts you can do and how you will get there — reliability is the main thing they assess.</p>
+<h2>2. Safety and physical work</h2>
+<p>Expect questions about lifting, standing for long periods and following safety procedures. Answer honestly. Mention any relevant training, such as manual handling, first aid or a forklift licence, only if you hold it.</p>
+<h2>3. Speed and accuracy</h2>
+<p>Picking roles often measure productivity. Examples of working to targets, scanning or checking stock, or keeping accurate records in any job show the right skills.</p>
+<h2>4. Right to work and documents</h2>
+<p>You will usually need to prove your right to work before starting (<a href="right-to-work-questions">guide</a>). Agencies may also ask for bank details and National Insurance number at registration — only give these to an agency or employer you have checked is genuine.</p>
+<h2>5. Apply quickly</h2>
+<p>Seasonal warehouse roles fill fast. Keep a short CV with dates of every job and fill applications promptly. Snapply fills the repeated parts of each form from your CV; you review everything and submit it yourself.</p>
+"""),
+    ('teaching-assistant-application', 'Teaching assistant application tips (UK)',
+     'How to write a teaching assistant application: what schools look for, safeguarding questions, and how to show experience with children.',
+     """
+<p>Teaching assistant (TA) and learning support roles are advertised by schools, local councils and multi-academy trusts, often using a standard application form rather than a CV.</p>
+<h2>1. Read the person specification</h2>
+<p>Schools shortlist against the person specification. Common criteria include working with children, supporting learning, teamwork with teachers, good literacy and numeracy, and a commitment to safeguarding. Address each criterion in your supporting statement.</p>
+<h2>2. Show experience with children</h2>
+<p>Paid TA experience is not always required. Volunteering in schools, youth groups, coaching, childcare or being a parent helper can all count. Give specific examples: what you did with a child or group and what changed.</p>
+<h2>3. Safeguarding is essential</h2>
+<p>School forms include safeguarding sections and declarations, and the role will need an enhanced DBS check. Complete these yourself, carefully and honestly. Explain any gaps in your employment history — schools are required to check them (<a href="employment-gaps">explaining gaps</a>).</p>
+<h2>4. Qualifications</h2>
+<p>List your GCSEs (especially English and maths) and any relevant qualifications, such as a Level 2 or 3 Certificate in Supporting Teaching and Learning, with grades and dates.</p>
+<h2>5. Tailor each statement</h2>
+<p>Mention the school’s age range, specialism or values. Snapply can fill your personal details, employment history and education from your CV so you can spend your time on the supporting statement; you check the form and submit it yourself.</p>
+"""),
+    ('council-job-application', 'How to apply for council jobs',
+     'Local council job applications explained: application forms, person specifications, behaviours, references and what happens after you apply.',
+     """
+<p>UK local councils recruit for hundreds of roles — admin, social care, housing, planning, waste, finance and more. Most use an online application form and shortlist against a person specification.</p>
+<h2>1. Use the job description and person specification</h2>
+<p>The person specification lists essential and desirable criteria, and often says which are assessed at application. Use them as the structure for your supporting statement and give one example for each (see the <a href="star-method-competency-questions">STAR method</a>).</p>
+<h2>2. Complete employment history fully</h2>
+<p>Councils usually ask for full employment history with dates, reasons for leaving and an explanation of gaps (<a href="employment-history-application-form">employment history guide</a>). Make the dates match your CV.</p>
+<h2>3. Values and behaviours</h2>
+<p>Many councils publish values or a behaviours framework. Show them through examples rather than repeating the words.</p>
+<h2>4. Checks and references</h2>
+<p>Expect references covering recent employment, and for some roles a DBS check. Equality monitoring is normally separate from shortlisting (<a href="equality-monitoring-forms">equality forms</a>).</p>
+<h2>5. Deadlines</h2>
+<p>Council posts have fixed closing dates, and some close early when they get many applications. Apply in good time. Snapply fills the repeated sections of each form from your CV; you review and submit it yourself.</p>
+"""),
+    ('first-job-application-no-experience', 'Applying for your first job with no experience',
+     'How to fill in a job application when you have no work experience: what to write in employment history, skills and supporting questions.',
+     """
+<p>Everyone starts somewhere. Employers hiring for entry-level roles know you may not have a work history — they are looking for reliability, willingness to learn and the right attitude.</p>
+<h2>1. Employment history: use what you have</h2>
+<p>If the form asks for jobs, include part-time work, volunteering, work experience placements or helping in a family business. If you have none, say so honestly and use the education and skills sections to show what you can do.</p>
+<h2>2. Skills with real examples</h2>
+<p>Teamwork from sport or school projects, communication from presentations or clubs, responsibility from caring for someone or managing your time around study. One short, specific example beats a list of adjectives.</p>
+<h2>3. Education</h2>
+<p>List your school, college or training with subjects, grades (or predicted grades) and dates. Mention any certificates, such as first aid or food hygiene.</p>
+<h2>4. Why this job</h2>
+<p>Say what interests you about the employer and what you want to learn (<a href="why-do-you-want-this-job">how to answer</a>). Keep it short and genuine.</p>
+<h2>5. References</h2>
+<p>A teacher, tutor, coach or volunteer coordinator is fine for a first job — ask them first (<a href="job-references-uk">references guide</a>).</p>
+<p>Once your details are in a CV, Snapply can fill them into each application form so you can apply to more jobs; you check every page and press submit yourself.</p>
 """),
 ]
 
