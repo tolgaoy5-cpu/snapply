@@ -37,7 +37,8 @@ YOUR DOCUMENTS, ATTACHED FOR YOU
 HONEST AI, BUILT ON YOUR CV
 • Cover letters and supporting statements tailored to the job advert, written only from experience you really have
 • Every sentence is checked against your CV; unsupported claims are rewritten or removed
-• Cover letters are attached to the application as PDF
+• Sounds like you, not a chatbot: plain British English, no AI clichés or filler words
+• ATS-friendly cover letters: clean, text-based PDF or Word, attached to the application
 
 PRIVATE BY DESIGN
 • Legal declarations, equality data, referee details and your documents stay in your browser and never reach our servers

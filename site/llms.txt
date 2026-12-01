@@ -65,3 +65,4 @@
 - [Teacher training applications (UK)](https://snapply.co.uk/guides/teacher-training-application): How to apply for teacher training in the UK: the personal statement, school experience, references and interviews.
 - [Accountancy and finance graduate schemes: applying](https://snapply.co.uk/guides/accountancy-graduate-schemes): How to apply for accountancy, audit, tax and finance graduate schemes in the UK: what firms look for, tests, and professional qualifications.
 - [Law training contract and SQE route applications](https://snapply.co.uk/guides/law-training-contract-applications): How to approach applications for training contracts, qualifying work experience and vacation schemes at UK law firms.
+- [ATS-friendly CV and cover letter (UK): what actually matters](https://snapply.co.uk/guides/ats-friendly-cv-uk): How applicant tracking systems read your CV and cover letter, how to make them ATS-friendly, and how to avoid a letter that reads as AI-written.

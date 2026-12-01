@@ -1156,10 +1156,33 @@ GUIDES = [
 <p>Firms may use situational judgement, critical thinking or written tests, followed by interviews or assessment centres (<a href="assessment-centre-tips">assessment centres</a>).</p>
 <p>Use our <a href="application-word-counter">word counter</a> to keep each answer within the limit.</p>
 """),
+    ('ats-friendly-cv-uk', 'ATS-friendly CV and cover letter (UK): what actually matters',
+     'How applicant tracking systems read your CV and cover letter, how to make them ATS-friendly, and how to avoid a letter that reads as AI-written.',
+     """
+<p>Most large UK employers use an applicant tracking system (ATS) — software that stores applications, parses CVs and helps recruiters search and shortlist. A human usually still reads your application, so it needs to work for both the system and the person.</p>
+<h2>Make your CV easy to parse</h2>
+<ul>
+<li><b>Simple layout:</b> one column, standard headings (Experience, Education, Skills). Avoid text in images, text boxes and complex tables.</li>
+<li><b>Standard file types:</b> a text-based PDF or Word document, unless the advert asks for one in particular.</li>
+<li><b>Clear dates and titles:</b> job title, employer, month and year for each role.</li>
+<li><b>Relevant keywords:</b> use the advert’s wording for skills you genuinely have — not a hidden list of keywords.</li>
+</ul>
+<h2>Check what the form filled in</h2>
+<p>Many ATS forms try to pre-fill your history from your CV and often get dates or job titles wrong. Always check each section before submitting (see <a href="employment-history-application-form">employment history on application forms</a>).</p>
+<h2>A cover letter that doesn’t read as AI-written</h2>
+<p>Recruiters see a lot of generic AI letters. The giveaways are vague claims, buzzwords and nothing specific about the job. To avoid that:</p>
+<ul>
+<li>Use real examples from your CV and link each one to a requirement in the advert.</li>
+<li>Cut filler words like “passionate”, “dynamic” or “proven track record” unless you back them up.</li>
+<li>Mention something specific about the employer.</li>
+<li>Read it aloud: it should sound like you.</li>
+</ul>
+<p>Snapply drafts cover letters only from experience in your CV, flags AI-style filler and unsupported claims, and saves clean text-based PDF or Word files that applicant tracking systems can read. You edit and approve every letter. See also <a href="ai-cover-letter-uk">using AI for a cover letter safely</a>.</p>
+"""),
 ]
 
 CTA = """<div class="cta-card"><b>Fill applications from your CV in one click</b>
-<p>Snapply is a Chrome extension that fills job applications from your CV, remembers your answers and drafts cover letters from your real experience. You review everything and press submit yourself. Try it free on one application.</p>
+<p>Snapply is a Chrome extension that fills job applications from your CV, remembers your answers and drafts ATS-friendly cover letters from your real experience, with no AI filler. You review everything and press submit yourself. Try it free on one application.</p>
 <a class="btn btn-dark" href="/?utm_source=guide">Try Snapply free</a></div>"""
 
 
