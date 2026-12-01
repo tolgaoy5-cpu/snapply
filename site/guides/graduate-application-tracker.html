@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free graduate application tracker · Snapply</title>
+<meta name="description" content="A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.">
+<link rel="canonical" href="https://snapply.co.uk/guides/graduate-application-tracker">
+<meta property="og:title" content="Free graduate application tracker">
+<meta property="og:description" content="A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.">
+<meta property="og:image" content="https://snapply.co.uk/img/fill.jpg">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free graduate application tracker", "description": "A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.", "dateModified": "2026-12-01", "inLanguage": "en-GB", "mainEntityOfPage": "https://snapply.co.uk/guides/graduate-application-tracker", "image": "https://snapply.co.uk/img/fill.jpg", "author": {"@type": "Organization", "name": "Snapply", "url": "https://snapply.co.uk"}, "publisher": {"@type": "Organization", "name": "Snapply", "url": "https://snapply.co.uk"}}</script>
+</head>
+<body data-event="guide_visit">
+<header class="nav scrolled"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="">Snapply</a><nav class="links"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></nav><div class="actions"><a class="btn btn-dark btn-sm" href="https://chromewebstore.google.com/detail/snapply/pbciplmicohoeflmnjapakibfgbmjcmb" target="_blank" rel="noopener">Add to Chrome</a></div></div></header>
+<main class="doc">
+<p class="fine"><a href="/guides/">Guides</a> · Updated 1 December 2026</p>
+<h1>Free graduate application tracker</h1>
+<p class="intro">A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.</p>
+
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px;margin:18px 0 26px;box-shadow:0 10px 30px -18px rgba(15,23,42,.25);overflow-x:auto">
+<form id="tr-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+<input id="tr-emp" required placeholder="Employer" style="flex:1 1 140px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<input id="tr-role" placeholder="Role / scheme" style="flex:1 1 140px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<input id="tr-date" type="date" title="Deadline" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<select id="tr-stage" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"><option>To apply</option><option>Applied</option><option>Online tests</option><option>Video interview</option><option>Assessment centre</option><option>Offer</option><option>Rejected</option></select>
+<button type="submit" style="padding:9px 16px;border:0;border-radius:10px;background:#0b1020;color:#fff;font-weight:700;cursor:pointer">Add</button>
+</form>
+<table style="width:100%;border-collapse:collapse;font-size:15px" id="tr-table"><thead><tr style="text-align:left;border-bottom:2px solid #e5e7eb"><th style="padding:8px">Employer</th><th style="padding:8px">Role</th><th style="padding:8px">Deadline</th><th style="padding:8px">Stage</th><th></th></tr></thead><tbody></tbody></table>
+<p id="tr-empty" style="color:#64748b;margin:12px 0 0">No applications yet. Add your first one above.</p>
+<button id="tr-csv" type="button" style="margin-top:14px;padding:9px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:700;cursor:pointer">Download as spreadsheet (CSV)</button>
+</div>
+<script>
+(function(){
+  var KEY='snapply_tracker_v1',rows=[];
+  try{rows=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){rows=[]}
+  var tb=document.querySelector('#tr-table tbody'),empty=document.getElementById('tr-empty');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var STAGES=['To apply','Applied','Online tests','Video interview','Assessment centre','Offer','Rejected'];
+  function draw(){
+    rows.sort(function(a,b){return (a.date||'9999').localeCompare(b.date||'9999')});
+    tb.innerHTML=rows.map(function(r,i){
+      var soon=r.date&&r.stage==='To apply'&&(new Date(r.date)-new Date())<7*864e5;
+      return '<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:8px;font-weight:600">'+esc(r.emp)+'</td><td style="padding:8px">'+esc(r.role)+'</td><td style="padding:8px;'+(soon?'color:#b91c1c;font-weight:700':'')+'">'+esc(r.date?new Date(r.date).toLocaleDateString('en-GB'):'')+'</td><td style="padding:8px"><select data-i="'+i+'" style="padding:5px;border:1px solid #e2e8f0;border-radius:8px;font:inherit">'+STAGES.map(function(s){return '<option'+(s===r.stage?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td style="padding:8px"><button data-del="'+i+'" title="Remove" style="border:0;background:none;cursor:pointer;color:#94a3b8">✕</button></td></tr>';
+    }).join('');
+    empty.style.display=rows.length?'none':'block';
+  }
+  document.getElementById('tr-form').addEventListener('submit',function(e){e.preventDefault();
+    rows.push({emp:document.getElementById('tr-emp').value.trim(),role:document.getElementById('tr-role').value.trim(),date:document.getElementById('tr-date').value,stage:document.getElementById('tr-stage').value});
+    save();draw();e.target.reset();document.getElementById('tr-emp').focus()});
+  tb.addEventListener('change',function(e){var i=e.target.getAttribute('data-i');if(i!==null){rows[i].stage=e.target.value;save()}});
+  tb.addEventListener('click',function(e){var i=e.target.getAttribute('data-del');if(i!==null){rows.splice(+i,1);save();draw()}});
+  document.getElementById('tr-csv').addEventListener('click',function(){
+    var csv='Employer,Role,Deadline,Stage\n'+rows.map(function(r){return [r.emp,r.role,r.date,r.stage].map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='job-applications.csv';a.click()});
+  draw();
+})();
+</script>
+<p style="font-size:14px;color:#64748b">Saved only in this browser on this device. Nothing is sent to Snapply. Download a copy to keep it safe.</p>
+<h2>How to use it</h2>
+<ul>
+<li>Add every employer as soon as you decide to apply, with its deadline. Deadlines within a week turn red.</li>
+<li>Update the stage as you hear back: online tests, video interview, assessment centre, offer.</li>
+<li>Many graduate schemes recruit on a rolling basis — see the <a href="graduate-scheme-application-timeline">application timeline</a>.</li>
+</ul>
+<p>The tracker keeps you organised; Snapply saves time on the forms themselves by filling your details, education and experience from your CV.</p>
+
+<div class="cta-card"><b>Fill applications from your CV in one click</b>
+<p>Snapply is a Chrome extension that fills job applications from your CV, remembers your answers and drafts cover letters from your real experience. You review everything and press submit yourself. Try it free on one application.</p>
+<a class="btn btn-dark" href="/?utm_source=guide">Try Snapply free</a></div>
+</main>
+<footer><div class="wrap"><div><a class="brand" href="/" style="display:flex;margin:0 0 12px"><img src="/logo.png" alt="">Snapply</a><span>Job applications, filled in a snap.</span></div><div><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></div><div><h4>Free tools</h4><a href="/guides/notice-period-calculator">Notice period calculator</a><a href="/guides/application-word-counter">Word counter</a><a href="/guides/graduate-application-tracker">Application tracker</a></div><div><h4>Company</h4><a href="mailto:hello@snapply.co.uk">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div class="legal">© 2026 Snapply. Operated by Tolga Oy, United Kingdom.</div></div></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

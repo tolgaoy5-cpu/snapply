@@ -12,6 +12,57 @@ UPDATED = '1 December 2026'
 DATE_ISO = '2026-12-01'
 
 GUIDES = [
+    ('graduate-application-tracker', 'Free graduate application tracker',
+     'A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.',
+     """
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px;margin:18px 0 26px;box-shadow:0 10px 30px -18px rgba(15,23,42,.25);overflow-x:auto">
+<form id="tr-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+<input id="tr-emp" required placeholder="Employer" style="flex:1 1 140px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<input id="tr-role" placeholder="Role / scheme" style="flex:1 1 140px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<input id="tr-date" type="date" title="Deadline" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<select id="tr-stage" style="padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"><option>To apply</option><option>Applied</option><option>Online tests</option><option>Video interview</option><option>Assessment centre</option><option>Offer</option><option>Rejected</option></select>
+<button type="submit" style="padding:9px 16px;border:0;border-radius:10px;background:#0b1020;color:#fff;font-weight:700;cursor:pointer">Add</button>
+</form>
+<table style="width:100%;border-collapse:collapse;font-size:15px" id="tr-table"><thead><tr style="text-align:left;border-bottom:2px solid #e5e7eb"><th style="padding:8px">Employer</th><th style="padding:8px">Role</th><th style="padding:8px">Deadline</th><th style="padding:8px">Stage</th><th></th></tr></thead><tbody></tbody></table>
+<p id="tr-empty" style="color:#64748b;margin:12px 0 0">No applications yet. Add your first one above.</p>
+<button id="tr-csv" type="button" style="margin-top:14px;padding:9px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:700;cursor:pointer">Download as spreadsheet (CSV)</button>
+</div>
+<script>
+(function(){
+  var KEY='snapply_tracker_v1',rows=[];
+  try{rows=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){rows=[]}
+  var tb=document.querySelector('#tr-table tbody'),empty=document.getElementById('tr-empty');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var STAGES=['To apply','Applied','Online tests','Video interview','Assessment centre','Offer','Rejected'];
+  function draw(){
+    rows.sort(function(a,b){return (a.date||'9999').localeCompare(b.date||'9999')});
+    tb.innerHTML=rows.map(function(r,i){
+      var soon=r.date&&r.stage==='To apply'&&(new Date(r.date)-new Date())<7*864e5;
+      return '<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:8px;font-weight:600">'+esc(r.emp)+'</td><td style="padding:8px">'+esc(r.role)+'</td><td style="padding:8px;'+(soon?'color:#b91c1c;font-weight:700':'')+'">'+esc(r.date?new Date(r.date).toLocaleDateString('en-GB'):'')+'</td><td style="padding:8px"><select data-i="'+i+'" style="padding:5px;border:1px solid #e2e8f0;border-radius:8px;font:inherit">'+STAGES.map(function(s){return '<option'+(s===r.stage?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td style="padding:8px"><button data-del="'+i+'" title="Remove" style="border:0;background:none;cursor:pointer;color:#94a3b8">✕</button></td></tr>';
+    }).join('');
+    empty.style.display=rows.length?'none':'block';
+  }
+  document.getElementById('tr-form').addEventListener('submit',function(e){e.preventDefault();
+    rows.push({emp:document.getElementById('tr-emp').value.trim(),role:document.getElementById('tr-role').value.trim(),date:document.getElementById('tr-date').value,stage:document.getElementById('tr-stage').value});
+    save();draw();e.target.reset();document.getElementById('tr-emp').focus()});
+  tb.addEventListener('change',function(e){var i=e.target.getAttribute('data-i');if(i!==null){rows[i].stage=e.target.value;save()}});
+  tb.addEventListener('click',function(e){var i=e.target.getAttribute('data-del');if(i!==null){rows.splice(+i,1);save();draw()}});
+  document.getElementById('tr-csv').addEventListener('click',function(){
+    var csv='Employer,Role,Deadline,Stage\\n'+rows.map(function(r){return [r.emp,r.role,r.date,r.stage].map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='job-applications.csv';a.click()});
+  draw();
+})();
+</script>
+<p style="font-size:14px;color:#64748b">Saved only in this browser on this device. Nothing is sent to Snapply. Download a copy to keep it safe.</p>
+<h2>How to use it</h2>
+<ul>
+<li>Add every employer as soon as you decide to apply, with its deadline. Deadlines within a week turn red.</li>
+<li>Update the stage as you hear back: online tests, video interview, assessment centre, offer.</li>
+<li>Many graduate schemes recruit on a rolling basis — see the <a href="graduate-scheme-application-timeline">application timeline</a>.</li>
+</ul>
+<p>The tracker keeps you organised; Snapply saves time on the forms themselves by filling your details, education and experience from your CV.</p>
+"""),
     ('application-word-counter', 'Word and character counter for job applications',
      'Free word and character counter for supporting statements, cover letters and competency answers, with a limit check and a quick STAR structure check.',
      """
@@ -847,6 +898,155 @@ GUIDES = [
 <h2>4. Apply to several places</h2>
 <p>Hospitality roles fill fast. Snapply fills your contact details, work history and saved answers from your CV on each application form; you check it and press submit yourself. For a first job, see <a href="first-job-application-no-experience">applying with no experience</a>.</p>
 """),
+    ('graduate-scheme-application-timeline', 'Graduate scheme application timeline (UK)',
+     'When to apply for UK graduate schemes: when applications open, why applying early matters, and how to plan dozens of applications in your final year.',
+     """
+<p>Many large UK employers open graduate scheme applications in the autumn of your final year, and some keep them open until well into the new year. Others recruit all year round. The exact dates vary by employer and sector, so always check each employer’s own careers site.</p>
+<h2>Why applying early matters</h2>
+<p>Many schemes recruit on a <b>rolling basis</b>: they assess applications as they arrive and can close early once places are filled. An application in October is often reviewed before one sent the day before the deadline.</p>
+<h2>A simple plan</h2>
+<ol>
+<li><b>Summer before final year:</b> shortlist sectors and employers, update your CV, gather dates for your education and any work experience.</li>
+<li><b>Autumn:</b> apply to the schemes you want most first, while you have time to tailor each answer.</li>
+<li><b>Winter:</b> online tests, video interviews and assessment centres often overlap — keep a calendar.</li>
+<li><b>Spring onwards:</b> keep applying; smaller employers and SMEs often recruit later, and some schemes reopen.</li>
+</ol>
+<h2>Keep track of everything</h2>
+<p>Use a tracker for employer, deadline, stage and login (try our <a href="graduate-application-tracker">free application tracker</a>). Snapply fills the repeated parts of each form — personal details, education with grades and dates, work experience and your CV upload — so you can spend your time on the motivation questions.</p>
+"""),
+    ('graduate-online-tests', 'Graduate online tests: numerical, verbal and situational judgement',
+     'What to expect from graduate scheme online tests — numerical, verbal, logical and situational judgement tests — and how to prepare.',
+     """
+<p>After the application form, many graduate employers use online assessments to shortlist. The most common types are:</p>
+<ul>
+<li><b>Numerical reasoning:</b> percentages, ratios and reading data from tables and charts, usually timed.</li>
+<li><b>Verbal reasoning:</b> reading a short passage and deciding whether statements are true, false or cannot be determined.</li>
+<li><b>Logical or inductive reasoning:</b> spotting the rule in a sequence of shapes or patterns.</li>
+<li><b>Situational judgement tests (SJTs):</b> choosing how you would respond to realistic workplace scenarios, often based on the employer’s values.</li>
+</ul>
+<h2>How to prepare</h2>
+<ul>
+<li>Practise with free sample tests — your university careers service usually has access to some.</li>
+<li>Read the instructions carefully and note whether a calculator is allowed.</li>
+<li>Take tests somewhere quiet, with a stable internet connection, in one sitting.</li>
+<li>For SJTs, read the employer’s values first: answers should reflect them.</li>
+</ul>
+<h2>Timing</h2>
+<p>Invitations often arrive soon after you apply and may have a deadline of a few days, so don’t apply to everything in the same week. A <a href="graduate-application-tracker">tracker</a> helps you see what is due.</p>
+"""),
+    ('graduate-video-interview', 'Pre-recorded video interviews for graduate jobs',
+     'How to prepare for one-way video interviews in graduate recruitment: common questions, set-up and how to structure answers.',
+     """
+<p>Many graduate schemes use a pre-recorded (one-way) video interview after the online tests. You see a question on screen, get a short time to think, then record your answer — there is no interviewer on the call.</p>
+<h2>Common questions</h2>
+<ul>
+<li>Why do you want to join this scheme and this company?</li>
+<li>Tell us about a time you worked in a team / solved a problem / showed leadership.</li>
+<li>What do you know about our business and its competitors?</li>
+</ul>
+<h2>How to answer</h2>
+<p>Use <a href="star-method-competency-questions">STAR</a> for example-based questions and keep to the time limit — a clear two-minute answer beats a rushed one. For motivation questions, link something specific about the employer to your own interests and experience (<a href="why-do-you-want-this-job">why this job</a>).</p>
+<h2>Set-up</h2>
+<ul>
+<li>Quiet room, plain background, light in front of you, camera at eye level.</li>
+<li>Use the practice question if one is offered.</li>
+<li>Have brief notes nearby, but look at the camera, not the notes.</li>
+</ul>
+"""),
+    ('assessment-centre-tips', 'Assessment centre tips for graduates',
+     'What happens at a graduate assessment centre — group exercises, case studies, presentations and interviews — and how to do well.',
+     """
+<p>The assessment centre is usually the final stage of a graduate scheme. It may be in person or online and often lasts half a day to a full day.</p>
+<h2>Typical exercises</h2>
+<ul>
+<li><b>Group exercise:</b> you discuss a problem with other candidates. Assessors look at how you contribute, listen and help the group reach a decision — not at who talks most.</li>
+<li><b>Case study or in-tray exercise:</b> analyse information and make recommendations under time pressure.</li>
+<li><b>Presentation:</b> sometimes prepared in advance, sometimes on the day.</li>
+<li><b>Interview:</b> competency or strengths-based questions (<a href="strengths-based-questions">strengths-based questions</a>).</li>
+</ul>
+<h2>How to prepare</h2>
+<ul>
+<li>Re-read your application form — interviewers often ask about what you wrote.</li>
+<li>Know the business: products, customers, recent news and the scheme structure.</li>
+<li>Practise explaining your reasoning out loud and summarising clearly.</li>
+<li>Treat everyone you meet, including other candidates, with courtesy.</li>
+</ul>
+"""),
+    ('strengths-based-questions', 'Strengths-based interview questions: how to answer',
+     'Strengths-based questions are common in graduate recruitment. Learn what they look like and how to answer naturally and honestly.',
+     """
+<p>Some graduate employers use <b>strengths-based</b> questions instead of, or as well as, competency questions. Instead of “Describe a time when…”, they ask what you enjoy and do naturally well.</p>
+<h2>Examples</h2>
+<ul>
+<li>What energises you?</li>
+<li>What do you find easy that others find difficult?</li>
+<li>Do you prefer starting tasks or finishing them?</li>
+<li>When did you last learn something new? How did it feel?</li>
+</ul>
+<h2>How to answer</h2>
+<ul>
+<li><b>Be honest:</b> there is rarely a single right answer; employers look for a good fit with the role.</li>
+<li><b>Give a short example</b> to back up what you say.</li>
+<li><b>Show enthusiasm</b> where it is genuine — assessors notice energy and engagement.</li>
+<li>Answers often come quickly, so reflect beforehand on what you enjoy in your studies, jobs and activities.</li>
+</ul>
+<p>For example-based questions, use the <a href="star-method-competency-questions">STAR method</a>.</p>
+"""),
+    ('graduate-jobs-with-a-2-2', 'Applying for graduate jobs with a 2:2',
+     'Graduate jobs and schemes that may accept a 2:2, and how to strengthen your application when you don’t meet a 2:1 requirement.',
+     """
+<p>Many graduates worry that a 2:2 rules them out. Some large employers ask for a 2:1, but many do not set a degree classification requirement, and others look at the whole application.</p>
+<h2>Where to look</h2>
+<ul>
+<li>Employers that state no minimum classification, or that use “contextual recruitment”.</li>
+<li>Small and medium-sized employers, which often recruit graduates outside formal schemes.</li>
+<li>Graduate-entry jobs (not just schemes) and roles with structured training.</li>
+<li>Public sector and some professional training routes — always check the current entry requirements.</li>
+</ul>
+<h2>Strengthen your application</h2>
+<ul>
+<li>Lead with relevant experience: part-time jobs, internships, volunteering, projects.</li>
+<li>Show skills with real examples (<a href="star-method-competency-questions">STAR</a>).</li>
+<li>If there were mitigating circumstances, some employers let you explain them — keep it brief and factual.</li>
+<li>Never misstate your grade: degrees are checked.</li>
+</ul>
+<p>Applying more widely means more forms. Snapply fills the repeated parts from your CV so you can focus on tailoring each answer.</p>
+"""),
+    ('internship-placement-applications', 'Internship and placement year applications',
+     'How to apply for summer internships, spring weeks and placement years in the UK: timelines, forms and what employers look for.',
+     """
+<p>Internships, spring insight programmes and placement years are a common route into graduate jobs — some employers recruit a large share of their graduates from former interns.</p>
+<h2>Timelines</h2>
+<p>Applications for large employers’ internships and placements often open in the autumn, a year or more before the start date, and may close early. Spring insight weeks are usually aimed at first-year students. Check each employer’s careers site and your university careers service.</p>
+<h2>The application</h2>
+<p>Expect the same steps as graduate schemes: an application form with education and experience, motivation questions, online tests and sometimes a video interview (<a href="graduate-online-tests">online tests</a>, <a href="graduate-video-interview">video interviews</a>).</p>
+<h2>What to highlight</h2>
+<ul>
+<li>Your modules, projects and grades so far.</li>
+<li>Part-time work, societies, volunteering and personal projects.</li>
+<li>Why this sector and this employer — be specific.</li>
+</ul>
+<p>Students often apply to many programmes. Snapply fills your details, education and experience from your CV on each form; you check and submit every application yourself.</p>
+"""),
+    ('graduate-cover-letter', 'Graduate cover letter: a simple structure',
+     'How to write a cover letter as a graduate with little work experience: a clear structure, what to include and what to leave out.',
+     """
+<p>As a graduate, your cover letter shows how your degree, projects and experience match the role — even if you haven’t had a graduate job before.</p>
+<h2>Structure</h2>
+<ol>
+<li><b>Opening:</b> the role, and one sentence on why you are a strong fit.</li>
+<li><b>Evidence:</b> two short paragraphs linking the job’s key requirements to your degree, projects, part-time work or activities, with specific examples.</li>
+<li><b>Why this employer:</b> something specific — a product, project, value or training programme.</li>
+<li><b>Close:</b> thank them and say you would welcome an interview.</li>
+</ol>
+<h2>Tips</h2>
+<ul>
+<li>Keep it under one page; don’t repeat your whole CV.</li>
+<li>Transferable skills from retail, hospitality or societies count when you give real examples.</li>
+<li>Only claim what you can talk about in an interview.</li>
+</ul>
+<p>See also the <a href="uk-cover-letter">UK cover letter guide</a>. Snapply can draft a cover letter using only the experience in your real CV, which you then edit and approve.</p>
+"""),
 ]
 
 CTA = """<div class="cta-card"><b>Fill applications from your CV in one click</b>
@@ -879,7 +1079,7 @@ def page(title, desc, body, path):
 <main class="doc">
 {body}
 </main>
-<footer><div class="wrap"><div><a class="brand" href="/" style="display:flex;margin:0 0 12px"><img src="/logo.png" alt="">Snapply</a><span>Job applications, filled in a snap.</span></div><div><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></div><div><h4>Free tools</h4><a href="/guides/notice-period-calculator">Notice period calculator</a><a href="/guides/application-word-counter">Word counter</a></div><div><h4>Company</h4><a href="mailto:hello@snapply.co.uk">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div class="legal">© 2026 Snapply. Operated by Tolga Oy, United Kingdom.</div></div></footer>
+<footer><div class="wrap"><div><a class="brand" href="/" style="display:flex;margin:0 0 12px"><img src="/logo.png" alt="">Snapply</a><span>Job applications, filled in a snap.</span></div><div><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></div><div><h4>Free tools</h4><a href="/guides/notice-period-calculator">Notice period calculator</a><a href="/guides/application-word-counter">Word counter</a><a href="/guides/graduate-application-tracker">Application tracker</a></div><div><h4>Company</h4><a href="mailto:hello@snapply.co.uk">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div class="legal">© 2026 Snapply. Operated by Tolga Oy, United Kingdom.</div></div></footer>
 <script src="/app.js" defer></script>
 </body>
 </html>

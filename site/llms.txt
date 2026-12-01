@@ -8,6 +8,7 @@
 
 ## Guides
 
+- [Free graduate application tracker](https://snapply.co.uk/guides/graduate-application-tracker): A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.
 - [Word and character counter for job applications](https://snapply.co.uk/guides/application-word-counter): Free word and character counter for supporting statements, cover letters and competency answers, with a limit check and a quick STAR structure check.
 - [Notice period calculator (UK)](https://snapply.co.uk/guides/notice-period-calculator): Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.
 - [How to write an NHS supporting statement](https://snapply.co.uk/guides/nhs-supporting-statement): Write your NHS supporting statement against the person specification: structure, examples and common mistakes.
@@ -50,3 +51,11 @@
 - [Security officer job applications (UK)](https://snapply.co.uk/guides/security-officer-application): How to apply for security officer and door supervisor jobs: SIA licence, screening, shift patterns and what to put on the form.
 - [Delivery driver job applications: what to include](https://snapply.co.uk/guides/delivery-driver-application): Applying for delivery driver and courier jobs: licence details, driving history, shifts and the questions most forms ask.
 - [Hospitality job applications: bar, restaurant and hotel jobs](https://snapply.co.uk/guides/hospitality-job-application): How to apply for bar, waiting, kitchen and hotel jobs in the UK: availability, customer service examples and what managers look for.
+- [Graduate scheme application timeline (UK)](https://snapply.co.uk/guides/graduate-scheme-application-timeline): When to apply for UK graduate schemes: when applications open, why applying early matters, and how to plan dozens of applications in your final year.
+- [Graduate online tests: numerical, verbal and situational judgement](https://snapply.co.uk/guides/graduate-online-tests): What to expect from graduate scheme online tests — numerical, verbal, logical and situational judgement tests — and how to prepare.
+- [Pre-recorded video interviews for graduate jobs](https://snapply.co.uk/guides/graduate-video-interview): How to prepare for one-way video interviews in graduate recruitment: common questions, set-up and how to structure answers.
+- [Assessment centre tips for graduates](https://snapply.co.uk/guides/assessment-centre-tips): What happens at a graduate assessment centre — group exercises, case studies, presentations and interviews — and how to do well.
+- [Strengths-based interview questions: how to answer](https://snapply.co.uk/guides/strengths-based-questions): Strengths-based questions are common in graduate recruitment. Learn what they look like and how to answer naturally and honestly.
+- [Applying for graduate jobs with a 2:2](https://snapply.co.uk/guides/graduate-jobs-with-a-2-2): Graduate jobs and schemes that may accept a 2:2, and how to strengthen your application when you don’t meet a 2:1 requirement.
+- [Internship and placement year applications](https://snapply.co.uk/guides/internship-placement-applications): How to apply for summer internships, spring weeks and placement years in the UK: timelines, forms and what employers look for.
+- [Graduate cover letter: a simple structure](https://snapply.co.uk/guides/graduate-cover-letter): How to write a cover letter as a graduate with little work experience: a clear structure, what to include and what to leave out.
