@@ -1068,6 +1068,94 @@ GUIDES = [
 </ul>
 <p>See also the <a href="uk-cover-letter">UK cover letter guide</a>. Snapply can draft a cover letter using only the experience in your real CV, which you then edit and approve.</p>
 """),
+    ('civil-service-fast-stream-application', 'Civil Service Fast Stream application: how it works',
+     'An overview of the Civil Service Fast Stream application process — online tests, assessments and how to prepare — with links to official guidance.',
+     """
+<p>The Civil Service Fast Stream is the UK Civil Service’s graduate leadership programme, with several schemes across policy, operations, digital, finance, analysis and more. It is very popular, so preparation matters. Always check the official Fast Stream website for the current schemes, eligibility, dates and stages — they can change from year to year.</p>
+<h2>The usual shape of the process</h2>
+<ol>
+<li><b>Online application</b> with eligibility questions and scheme preferences.</li>
+<li><b>Online tests</b>, which in past years have included situational judgement and reasoning tests (<a href="graduate-online-tests">how to prepare for online tests</a>).</li>
+<li><b>Further assessments</b> such as video interviews or written exercises (<a href="graduate-video-interview">video interviews</a>).</li>
+<li><b>A final assessment centre</b> with exercises, interviews and sometimes a presentation (<a href="assessment-centre-tips">assessment centres</a>).</li>
+</ol>
+<h2>Behaviours and strengths</h2>
+<p>The Civil Service uses Success Profiles, which can include behaviours, strengths, ability and experience. Read the behaviours for the role and prepare examples using <a href="star-method-competency-questions">STAR</a>; prepare for <a href="strengths-based-questions">strengths-based questions</a> too.</p>
+<h2>Practical tips</h2>
+<ul>
+<li>Apply early and keep track of test deadlines (<a href="graduate-application-tracker">free tracker</a>).</li>
+<li>Read each scheme’s description before ranking your preferences.</li>
+<li>See our <a href="civil-service-applications">Civil Service applications guide</a> for general Civil Service jobs.</li>
+</ul>
+"""),
+    ('nhs-graduate-management-scheme-application', 'NHS Graduate Management Training Scheme: applying',
+     'How to approach applications to the NHS graduate management training scheme: stages, values, and how to prepare — check the official scheme site for current details.',
+     """
+<p>The NHS runs a graduate management training scheme for future NHS leaders, with specialisms that have included general management, finance, human resources, health informatics and health analysis. It is competitive, and details change, so always check the official scheme website for current eligibility, specialisms and dates.</p>
+<h2>What the process usually involves</h2>
+<ol>
+<li>An online application with eligibility checks.</li>
+<li>Online tests and situational judgement assessments (<a href="graduate-online-tests">online tests</a>).</li>
+<li>Further assessments, which may include video or virtual interviews (<a href="graduate-video-interview">video interviews</a>).</li>
+<li>A final assessment stage (<a href="assessment-centre-tips">assessment centre tips</a>).</li>
+</ol>
+<h2>Show the NHS values</h2>
+<p>NHS recruitment places strong weight on values such as compassion, respect and working together for patients. Prepare real examples that show these values in action, from work, study, volunteering or caring roles.</p>
+<h2>Know why you want to lead in the NHS</h2>
+<p>Be ready to explain your motivation and what you know about how the NHS is organised. For other NHS roles, see <a href="nhs-jobs-application-form">the NHS Jobs application form guide</a> and <a href="nhs-supporting-statement">supporting statements</a>.</p>
+"""),
+    ('teacher-training-application', 'Teacher training applications (UK)',
+     'How to apply for teacher training in the UK: the personal statement, school experience, references and interviews.',
+     """
+<p>Graduates who want to teach can choose from several teacher training routes, including university-led and school-led courses, salaried options and charity-run programmes. In England, most applications go through the official Apply for teacher training service on GOV.UK; other UK nations have their own processes. Check the official guidance for current routes, funding and entry requirements.</p>
+<h2>Your personal statement</h2>
+<ul>
+<li>Explain why you want to teach and why this subject and age group.</li>
+<li>Use real experience with young people — school placements, tutoring, coaching, youth work.</li>
+<li>Show what you learned from that experience, not just what you did.</li>
+</ul>
+<h2>Entry requirements</h2>
+<p>Requirements usually include a degree and GCSEs (or equivalent) in English and maths, plus science for primary. Check each provider’s requirements and whether they accept equivalency tests.</p>
+<h2>References and checks</h2>
+<p>You’ll need references, often including one from your university. Teaching also requires an enhanced DBS check and safeguarding questions — complete these carefully yourself.</p>
+<h2>Interviews</h2>
+<p>Interviews may include a sample lesson or a task with pupils. Prepare a short, clear activity and reflect on how you would adapt it. See also <a href="teaching-assistant-application">teaching assistant applications</a> if you want classroom experience first.</p>
+"""),
+    ('accountancy-graduate-schemes', 'Accountancy and finance graduate schemes: applying',
+     'How to apply for accountancy, audit, tax and finance graduate schemes in the UK: what firms look for, tests, and professional qualifications.',
+     """
+<p>Accountancy and professional services firms are among the largest graduate recruiters in the UK, with programmes in audit, tax, consulting and deals. Banks, public sector bodies and industry also run finance graduate schemes.</p>
+<h2>What firms look for</h2>
+<ul>
+<li>Numerical ability and attention to detail.</li>
+<li>Communication and teamwork — much of the work is client-facing.</li>
+<li>Commercial awareness: what the firm does and what’s happening in the business world.</li>
+<li>Commitment to studying for a professional qualification alongside work, if the role includes one.</li>
+</ul>
+<h2>The process</h2>
+<p>Typically an application form, online tests (often including numerical and situational judgement — see <a href="graduate-online-tests">online tests</a>), a video interview, then an assessment centre or final interview. Many firms recruit on a rolling basis, so apply early (<a href="graduate-scheme-application-timeline">timeline</a>).</p>
+<h2>Entry requirements</h2>
+<p>Requirements vary: some firms ask for a minimum degree classification or UCAS points, others don’t. Read each firm’s requirements, and see <a href="graduate-jobs-with-a-2-2">applying with a 2:2</a>.</p>
+<h2>Applying to several firms</h2>
+<p>Graduates often apply to many firms with similar forms. Snapply fills your details, education and experience from your CV, so you can tailor the motivation questions for each firm.</p>
+"""),
+    ('law-training-contract-applications', 'Law training contract and SQE route applications',
+     'How to approach applications for training contracts, qualifying work experience and vacation schemes at UK law firms.',
+     """
+<p>Routes to qualifying as a solicitor in England and Wales have changed with the Solicitors Qualifying Examination (SQE), and many firms now offer training contracts or qualifying work experience alongside SQE preparation. Check the Solicitors Regulation Authority (SRA) and each firm’s own pages for current requirements.</p>
+<h2>Vacation schemes first</h2>
+<p>Many firms recruit a large share of trainees from their vacation schemes. Applications are often due well before the scheme dates, so plan early (<a href="graduate-application-tracker">track your deadlines</a>).</p>
+<h2>The application form</h2>
+<ul>
+<li><b>Why law, why this firm:</b> be specific — practice areas, clients, deals or cases that genuinely interest you.</li>
+<li><b>Commercial awareness:</b> show you understand the firm’s clients and the business issues they face.</li>
+<li><b>Competency questions:</b> use <a href="star-method-competency-questions">STAR</a> examples from study, work and activities.</li>
+<li><b>Attention to detail:</b> errors in a law application are costly. Proofread every answer.</li>
+</ul>
+<h2>Tests and assessments</h2>
+<p>Firms may use situational judgement, critical thinking or written tests, followed by interviews or assessment centres (<a href="assessment-centre-tips">assessment centres</a>).</p>
+<p>Use our <a href="application-word-counter">word counter</a> to keep each answer within the limit.</p>
+"""),
 ]
 
 CTA = """<div class="cta-card"><b>Fill applications from your CV in one click</b>
