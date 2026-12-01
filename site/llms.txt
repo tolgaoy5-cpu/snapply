@@ -8,6 +8,7 @@
 
 ## Guides
 
+- [Word and character counter for job applications](https://snapply.co.uk/guides/application-word-counter): Free word and character counter for supporting statements, cover letters and competency answers, with a limit check and a quick STAR structure check.
 - [Notice period calculator (UK)](https://snapply.co.uk/guides/notice-period-calculator): Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.
 - [How to write an NHS supporting statement](https://snapply.co.uk/guides/nhs-supporting-statement): Write your NHS supporting statement against the person specification: structure, examples and common mistakes.
 - [How to write a cover letter for UK jobs](https://snapply.co.uk/guides/uk-cover-letter): A clear structure for UK cover letters: opening, evidence that matches the advert, and a short close.

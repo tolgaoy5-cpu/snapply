@@ -12,6 +12,47 @@ UPDATED = '1 December 2026'
 DATE_ISO = '2026-12-01'
 
 GUIDES = [
+    ('application-word-counter', 'Word and character counter for job applications',
+     'Free word and character counter for supporting statements, cover letters and competency answers, with a limit check and a quick STAR structure check.',
+     """
+<div style="background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:22px;margin:18px 0 26px;box-shadow:0 10px 30px -18px rgba(15,23,42,.25)">
+<label style="display:block;font-weight:700;margin:0 0 6px" for="wc-text">Paste your answer</label>
+<textarea id="wc-text" rows="9" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;resize:vertical" placeholder="Paste your supporting statement, cover letter or competency answer here. It stays in your browser."></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+<label for="wc-limit" style="font-weight:700">Limit</label>
+<input id="wc-limit" type="number" min="0" placeholder="e.g. 250" style="width:110px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<select id="wc-kind" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"><option value="words">words</option><option value="chars">characters</option></select>
+</div>
+<div id="wc-out" aria-live="polite" style="margin-top:16px;padding:16px;border-radius:12px;background:#f8fafc;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var t=document.getElementById('wc-text'),l=document.getElementById('wc-limit'),k=document.getElementById('wc-kind'),o=document.getElementById('wc-out');
+  function run(){
+    var s=t.value,words=(s.trim().match(/\\S+/g)||[]).length,chars=s.length,noSp=s.replace(/\\s/g,'').length,paras=s.split(/\\n\\s*\\n/).filter(function(p){return p.trim()}).length;
+    var html='<b>'+words+'</b> words · <b>'+chars+'</b> characters ('+noSp+' without spaces) · '+paras+' paragraph'+(paras===1?'':'s');
+    var lim=parseInt(l.value,10);
+    if(lim>0){var used=k.value==='words'?words:chars,left=lim-used;html+='<br>'+(left>=0?'<span style="color:#15803d;font-weight:700">'+left+' '+k.value+' left</span>':'<span style="color:#b91c1c;font-weight:700">'+(-left)+' '+k.value+' over the limit</span>')}
+    if(words>30){
+      var low=s.toLowerCase(),i=(low.match(/\\bi\\b/g)||[]).length,we=(low.match(/\\bwe\\b/g)||[]).length,res=/\\b(result|resulted|as a result|outcome|reduced|increased|improved|saved|achieved)\\b/.test(low);
+      html+='<br><span style="font-size:15px">STAR check: '+(we>i?'you say “we” more than “I” — say what <i>you</i> did. ':'good use of “I”. ')+(res?'You describe a result. ':'Add the result: what changed because of your actions? ')+'</span>';
+    }
+    o.innerHTML=html;
+  }
+  [t,l,k].forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run)});run();
+})();
+</script>
+<p style="font-size:14px;color:#64748b">Your text is counted in your browser and is not sent anywhere.</p>
+<h2>Why limits matter</h2>
+<p>Many application forms cut off text over the limit, or reject the form until it fits. Write your answer in a document first, check the length here, then paste it into the form so a timeout cannot lose it.</p>
+<h2>Making every word count</h2>
+<ul>
+<li>Answer the question in the first sentence.</li>
+<li>Use one strong example rather than several thin ones (see <a href="star-method-competency-questions">the STAR method</a>).</li>
+<li>Cut repeated phrases and generic claims like “excellent communication skills” unless you back them up.</li>
+<li>For NHS forms, structure your answer around the person specification (<a href="nhs-supporting-statement">supporting statement guide</a>).</li>
+</ul>
+"""),
     ('notice-period-calculator', 'Notice period calculator (UK)',
      'Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.',
      """
@@ -838,7 +879,7 @@ def page(title, desc, body, path):
 <main class="doc">
 {body}
 </main>
-<footer><div class="wrap"><div><a class="brand" href="/" style="display:flex;margin:0 0 12px"><img src="/logo.png" alt="">Snapply</a><span>Job applications, filled in a snap.</span></div><div><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></div><div><h4>Company</h4><a href="mailto:hello@snapply.co.uk">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div class="legal">© 2026 Snapply. Operated by Tolga Oy, United Kingdom.</div></div></footer>
+<footer><div class="wrap"><div><a class="brand" href="/" style="display:flex;margin:0 0 12px"><img src="/logo.png" alt="">Snapply</a><span>Job applications, filled in a snap.</span></div><div><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></div><div><h4>Free tools</h4><a href="/guides/notice-period-calculator">Notice period calculator</a><a href="/guides/application-word-counter">Word counter</a></div><div><h4>Company</h4><a href="mailto:hello@snapply.co.uk">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div class="legal">© 2026 Snapply. Operated by Tolga Oy, United Kingdom.</div></div></footer>
 <script src="/app.js" defer></script>
 </body>
 </html>
