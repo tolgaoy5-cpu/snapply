@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice period calculator (UK) · Snapply</title>
+<meta name="description" content="Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.">
+<link rel="canonical" href="https://snapply.co.uk/guides/notice-period-calculator">
+<meta property="og:title" content="Notice period calculator (UK)">
+<meta property="og:description" content="Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.">
+<meta property="og:image" content="https://snapply.co.uk/img/fill.jpg">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Notice period calculator (UK)", "description": "Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.", "dateModified": "2026-12-01", "inLanguage": "en-GB", "mainEntityOfPage": "https://snapply.co.uk/guides/notice-period-calculator", "image": "https://snapply.co.uk/img/fill.jpg", "author": {"@type": "Organization", "name": "Snapply", "url": "https://snapply.co.uk"}, "publisher": {"@type": "Organization", "name": "Snapply", "url": "https://snapply.co.uk"}}</script>
+</head>
+<body data-event="guide_visit">
+<header class="nav scrolled"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="">Snapply</a><nav class="links"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></nav><div class="actions"><a class="btn btn-dark btn-sm" href="https://chromewebstore.google.com/detail/snapply/pbciplmicohoeflmnjapakibfgbmjcmb" target="_blank" rel="noopener">Add to Chrome</a></div></div></header>
+<main class="doc">
+<p class="fine"><a href="/guides/">Guides</a> · Updated 1 December 2026</p>
+<h1>Notice period calculator (UK)</h1>
+<p class="intro">Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.</p>
+
+<div class="calc" style="background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:22px;margin:18px 0 26px;box-shadow:0 10px 30px -18px rgba(15,23,42,.25)">
+<label style="display:block;font-weight:700;margin:0 0 6px" for="npc-date">Date you hand in your notice</label>
+<input id="npc-date" type="date" style="width:100%;max-width:280px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<label style="display:block;font-weight:700;margin:16px 0 6px" for="npc-len">Notice period</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="npc-len" type="number" min="1" max="52" value="1" style="width:90px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<select id="npc-unit" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"><option value="months">month(s)</option><option value="weeks">week(s)</option></select>
+</div>
+<div id="npc-out" style="margin-top:18px;padding:16px;border-radius:12px;background:#f8fafc;font-size:17px;line-height:1.5" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var d=document.getElementById('npc-date'),n=document.getElementById('npc-len'),u=document.getElementById('npc-unit'),o=document.getElementById('npc-out');
+  var t=new Date();d.value=t.toISOString().slice(0,10);
+  function fmt(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+  function calc(){
+    if(!d.value){o.textContent='Choose the date you hand in your notice.';return}
+    var p=d.value.split('-'),start=new Date(+p[0],+p[1]-1,+p[2]),k=Math.max(1,Math.min(52,parseInt(n.value,10)||1)),end=new Date(start);
+    if(u.value==='weeks'){end.setDate(end.getDate()+7*k)}else{var day=end.getDate();end.setMonth(end.getMonth()+k);if(end.getDate()<day){end.setDate(0)}}
+    var next=new Date(end);next.setDate(next.getDate()+1);
+    while(next.getDay()===0||next.getDay()===6){next.setDate(next.getDate()+1)}
+    o.innerHTML='<b>Your notice ends on about '+fmt(end)+'.</b><br>Earliest weekday to start a new job: <b>'+fmt(next)+'</b>.<br><span style="font-size:14px;color:#64748b">An estimate: notice usually runs from the day after you give it. Your contract decides the exact rule.</span>';
+  }
+  [d,n,u].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});calc();
+})();
+</script>
+<h2>How notice periods work in the UK</h2>
+<ul>
+<li><b>Your contract comes first.</b> Most employment contracts state the notice you must give — often one week, one month or three months for senior roles.</li>
+<li><b>Statutory minimum:</b> if your contract says nothing, an employee who has worked for at least one month usually has to give at least one week’s notice. Check GOV.UK for the current rules.</li>
+<li><b>When it starts:</b> notice normally starts the day after you give it, so give it in writing and keep a copy.</li>
+<li><b>Holiday:</b> you may be able to use remaining annual leave during your notice, or be paid for it — ask your employer.</li>
+<li><b>Garden leave and early release:</b> your employer may ask you not to work your notice, or agree to let you leave early. Get any agreement in writing.</li>
+</ul>
+<h2>Answering “What is your notice period?” on a form</h2>
+<p>Give the figure from your contract, for example “One month” or “Available immediately”, and use the same answer on every form (<a href="notice-period-question">how to answer the notice period question</a>). Snapply remembers your answer and fills it in on the next application.</p>
+
+<div class="cta-card"><b>Fill applications from your CV in one click</b>
+<p>Snapply is a Chrome extension that fills job applications from your CV, remembers your answers and drafts cover letters from your real experience. You review everything and press submit yourself. Try it free on one application.</p>
+<a class="btn btn-dark" href="/?utm_source=guide">Try Snapply free</a></div>
+</main>
+<footer><div class="wrap"><div><a class="brand" href="/" style="display:flex;margin:0 0 12px"><img src="/logo.png" alt="">Snapply</a><span>Job applications, filled in a snap.</span></div><div><h4>Product</h4><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a></div><div><h4>Company</h4><a href="mailto:hello@snapply.co.uk">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><div class="legal">© 2026 Snapply. Operated by Tolga Oy, United Kingdom.</div></div></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -8,6 +8,7 @@
 
 ## Guides
 
+- [Notice period calculator (UK)](https://snapply.co.uk/guides/notice-period-calculator): Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.
 - [How to write an NHS supporting statement](https://snapply.co.uk/guides/nhs-supporting-statement): Write your NHS supporting statement against the person specification: structure, examples and common mistakes.
 - [How to write a cover letter for UK jobs](https://snapply.co.uk/guides/uk-cover-letter): A clear structure for UK cover letters: opening, evidence that matches the advert, and a short close.
 - [Competency questions: the STAR method](https://snapply.co.uk/guides/star-method-competency-questions): Answer “Describe a time when…” questions on UK applications and in interviews with the STAR structure.
@@ -40,3 +41,11 @@
 - [Teaching assistant application tips (UK)](https://snapply.co.uk/guides/teaching-assistant-application): How to write a teaching assistant application: what schools look for, safeguarding questions, and how to show experience with children.
 - [How to apply for council jobs](https://snapply.co.uk/guides/council-job-application): Local council job applications explained: application forms, person specifications, behaviours, references and what happens after you apply.
 - [Applying for your first job with no experience](https://snapply.co.uk/guides/first-job-application-no-experience): How to fill in a job application when you have no work experience: what to write in employment history, skills and supporting questions.
+- [How to apply for care worker jobs (UK)](https://snapply.co.uk/guides/care-worker-application): Care worker and support worker applications: what care providers look for, how to show care values without experience, and the checks to expect.
+- [Receptionist job applications: what to write](https://snapply.co.uk/guides/receptionist-job-application): How to apply for receptionist and front desk jobs: the skills employers look for, examples to use and common application questions.
+- [Customer service job applications: tips and examples](https://snapply.co.uk/guides/customer-service-job-application): How to apply for customer service and call centre jobs in the UK, with example answers for the questions employers ask most.
+- [How to apply for cleaning jobs](https://snapply.co.uk/guides/cleaning-job-application): Cleaning and housekeeping job applications: what employers look for, how to describe your experience and the checks some roles need.
+- [Nursery and early years job applications](https://snapply.co.uk/guides/nursery-job-application): How to apply for nursery practitioner and early years jobs: qualifications, safeguarding, and how to show your experience with young children.
+- [Security officer job applications (UK)](https://snapply.co.uk/guides/security-officer-application): How to apply for security officer and door supervisor jobs: SIA licence, screening, shift patterns and what to put on the form.
+- [Delivery driver job applications: what to include](https://snapply.co.uk/guides/delivery-driver-application): Applying for delivery driver and courier jobs: licence details, driving history, shifts and the questions most forms ask.
+- [Hospitality job applications: bar, restaurant and hotel jobs](https://snapply.co.uk/guides/hospitality-job-application): How to apply for bar, waiting, kitchen and hotel jobs in the UK: availability, customer service examples and what managers look for.

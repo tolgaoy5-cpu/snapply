@@ -12,6 +12,46 @@ UPDATED = '1 December 2026'
 DATE_ISO = '2026-12-01'
 
 GUIDES = [
+    ('notice-period-calculator', 'Notice period calculator (UK)',
+     'Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.',
+     """
+<div class="calc" style="background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:22px;margin:18px 0 26px;box-shadow:0 10px 30px -18px rgba(15,23,42,.25)">
+<label style="display:block;font-weight:700;margin:0 0 6px" for="npc-date">Date you hand in your notice</label>
+<input id="npc-date" type="date" style="width:100%;max-width:280px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<label style="display:block;font-weight:700;margin:16px 0 6px" for="npc-len">Notice period</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="npc-len" type="number" min="1" max="52" value="1" style="width:90px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit">
+<select id="npc-unit" style="padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit"><option value="months">month(s)</option><option value="weeks">week(s)</option></select>
+</div>
+<div id="npc-out" style="margin-top:18px;padding:16px;border-radius:12px;background:#f8fafc;font-size:17px;line-height:1.5" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var d=document.getElementById('npc-date'),n=document.getElementById('npc-len'),u=document.getElementById('npc-unit'),o=document.getElementById('npc-out');
+  var t=new Date();d.value=t.toISOString().slice(0,10);
+  function fmt(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+  function calc(){
+    if(!d.value){o.textContent='Choose the date you hand in your notice.';return}
+    var p=d.value.split('-'),start=new Date(+p[0],+p[1]-1,+p[2]),k=Math.max(1,Math.min(52,parseInt(n.value,10)||1)),end=new Date(start);
+    if(u.value==='weeks'){end.setDate(end.getDate()+7*k)}else{var day=end.getDate();end.setMonth(end.getMonth()+k);if(end.getDate()<day){end.setDate(0)}}
+    var next=new Date(end);next.setDate(next.getDate()+1);
+    while(next.getDay()===0||next.getDay()===6){next.setDate(next.getDate()+1)}
+    o.innerHTML='<b>Your notice ends on about '+fmt(end)+'.</b><br>Earliest weekday to start a new job: <b>'+fmt(next)+'</b>.<br><span style="font-size:14px;color:#64748b">An estimate: notice usually runs from the day after you give it. Your contract decides the exact rule.</span>';
+  }
+  [d,n,u].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});calc();
+})();
+</script>
+<h2>How notice periods work in the UK</h2>
+<ul>
+<li><b>Your contract comes first.</b> Most employment contracts state the notice you must give — often one week, one month or three months for senior roles.</li>
+<li><b>Statutory minimum:</b> if your contract says nothing, an employee who has worked for at least one month usually has to give at least one week’s notice. Check GOV.UK for the current rules.</li>
+<li><b>When it starts:</b> notice normally starts the day after you give it, so give it in writing and keep a copy.</li>
+<li><b>Holiday:</b> you may be able to use remaining annual leave during your notice, or be paid for it — ask your employer.</li>
+<li><b>Garden leave and early release:</b> your employer may ask you not to work your notice, or agree to let you leave early. Get any agreement in writing.</li>
+</ul>
+<h2>Answering “What is your notice period?” on a form</h2>
+<p>Give the figure from your contract, for example “One month” or “Available immediately”, and use the same answer on every form (<a href="notice-period-question">how to answer the notice period question</a>). Snapply remembers your answer and fills it in on the next application.</p>
+"""),
     ('nhs-supporting-statement', 'How to write an NHS supporting statement',
      'Write your NHS supporting statement against the person specification: structure, examples and common mistakes.',
      """
@@ -638,6 +678,133 @@ GUIDES = [
 <h2>5. References</h2>
 <p>A teacher, tutor, coach or volunteer coordinator is fine for a first job — ask them first (<a href="job-references-uk">references guide</a>).</p>
 <p>Once your details are in a CV, Snapply can fill them into each application form so you can apply to more jobs; you check every page and press submit yourself.</p>
+"""),
+    ('care-worker-application', 'How to apply for care worker jobs (UK)',
+     'Care worker and support worker applications: what care providers look for, how to show care values without experience, and the checks to expect.',
+     """
+<p>Domiciliary care, residential care and supported living providers recruit care and support workers all year. Applications are usually short, but providers look closely at values, reliability and honesty.</p>
+<h2>1. Show care values with real examples</h2>
+<p>Kindness, patience, respect and dignity matter more than paid experience. Examples from caring for a relative, volunteering, retail or hospitality all count — describe what you did and how the person felt afterwards (see <a href="star-method-competency-questions">the STAR method</a>).</p>
+<h2>2. Be clear about availability and travel</h2>
+<p>Care rotas include early mornings, evenings and weekends. Home care roles often need a driving licence and access to a car. Say honestly what you can do.</p>
+<h2>3. Training and checks</h2>
+<ul>
+<li>Mention any training you have, such as the Care Certificate, first aid, manual handling or medication awareness.</li>
+<li>Care roles need an enhanced DBS check, and providers check your employment history and references. Explain any gaps briefly (<a href="employment-gaps">explaining gaps</a>).</li>
+<li>Answer right to work questions accurately (<a href="right-to-work-questions">right to work</a>).</li>
+</ul>
+<h2>4. Apply to several providers</h2>
+<p>Many people apply to several care providers at once. Snapply fills your details, employment history and saved answers from your CV on each form; you check every page and submit it yourself. See also the <a href="healthcare-assistant-application">healthcare assistant guide</a> for NHS roles.</p>
+"""),
+    ('receptionist-job-application', 'Receptionist job applications: what to write',
+     'How to apply for receptionist and front desk jobs: the skills employers look for, examples to use and common application questions.',
+     """
+<p>Receptionists work in offices, GP surgeries, hotels, gyms, schools and salons. Employers want someone organised, calm and good with people — and the application is your first chance to show it.</p>
+<h2>1. Skills to evidence</h2>
+<ul>
+<li><b>Communication:</b> greeting visitors, answering calls, passing on messages accurately.</li>
+<li><b>Organisation:</b> managing bookings, diaries or a busy front desk.</li>
+<li><b>IT:</b> email, booking systems, spreadsheets — name the ones you have used.</li>
+<li><b>Discretion:</b> handling personal information carefully, especially in healthcare.</li>
+</ul>
+<h2>2. Give specific examples</h2>
+<p>“I handled up to 60 calls a day and managed the appointment diary for three staff” says more than “good communication skills”. Use real numbers only if you are sure of them.</p>
+<h2>3. Common questions</h2>
+<ul>
+<li>Why do you want this job? (<a href="why-do-you-want-this-job">how to answer</a>)</li>
+<li>Availability and notice period (<a href="notice-period-question">notice period</a>)</li>
+<li>Salary expectations (<a href="salary-expectations-question">salary question</a>)</li>
+</ul>
+<p>Snapply fills the repeated parts of each application — contact details, work history, saved answers and your CV upload — so you can focus on these questions. You review everything and submit it yourself.</p>
+"""),
+    ('customer-service-job-application', 'Customer service job applications: tips and examples',
+     'How to apply for customer service and call centre jobs in the UK, with example answers for the questions employers ask most.',
+     """
+<p>Customer service roles — in contact centres, shops, banks, utilities and online businesses — are among the most advertised jobs in the UK. Most applications ask similar questions.</p>
+<h2>1. “Tell us about a time you dealt with a difficult customer”</h2>
+<p>Use <a href="star-method-competency-questions">STAR</a>: what happened, what you needed to do, what <i>you</i> did (listened, apologised, solved or escalated), and the outcome. Keep it calm and factual.</p>
+<h2>2. Show you can work to targets</h2>
+<p>Contact centres often measure call times, satisfaction scores or sales. If you have worked to targets anywhere, say how you met them.</p>
+<h2>3. Shifts and working from home</h2>
+<p>Many roles include evenings and weekends, and some are remote or hybrid. Be clear about your availability and, for home working, whether you have a quiet space and a reliable internet connection.</p>
+<h2>4. Apply widely, but tailor the first lines</h2>
+<p>Big employers hire in waves. Snapply fills your details, employment history and saved answers from your CV on each form, so you can apply to more roles and spend your time tailoring the answers that matter. You always check and submit yourself.</p>
+"""),
+    ('cleaning-job-application', 'How to apply for cleaning jobs',
+     'Cleaning and housekeeping job applications: what employers look for, how to describe your experience and the checks some roles need.',
+     """
+<p>Cleaning jobs range from offices and schools to hospitals, hotels and private homes. Applications are often short, but employers want reliable people they can trust in their buildings.</p>
+<h2>1. Reliability and trust</h2>
+<p>Mention long periods in previous jobs, good attendance and any experience working unsupervised or holding keys. A reference from a recent employer helps (<a href="job-references-uk">references guide</a>).</p>
+<h2>2. Experience and training</h2>
+<p>Describe the kinds of places you have cleaned and the tasks you did. Mention relevant training if you have it, such as COSHH (handling cleaning chemicals) or infection control in healthcare settings.</p>
+<h2>3. Hours and checks</h2>
+<ul>
+<li>Many cleaning shifts are early morning or evening — say which hours suit you.</li>
+<li>Cleaning in schools, care homes or hospitals usually needs a DBS check.</li>
+<li>You will need to show your right to work (<a href="right-to-work-questions">guide</a>).</li>
+</ul>
+<p>Snapply fills the repeated details on each application from your CV; you check every page and submit it yourself.</p>
+"""),
+    ('nursery-job-application', 'Nursery and early years job applications',
+     'How to apply for nursery practitioner and early years jobs: qualifications, safeguarding, and how to show your experience with young children.',
+     """
+<p>Nurseries, pre-schools and childminding settings recruit early years practitioners and assistants. Applications focus on your qualifications, your experience with young children and safeguarding.</p>
+<h2>1. Qualifications</h2>
+<p>Many roles ask for an early years qualification at Level 2 or Level 3 — say exactly which one you hold and when you completed it. Apprenticeship and trainee roles are available if you are not qualified yet. Paediatric first aid is often required or valued.</p>
+<h2>2. Experience with children</h2>
+<p>Placements, volunteering, babysitting or being a parent helper can all count. Describe specific activities you led and how you supported children’s learning, play or wellbeing.</p>
+<h2>3. Safeguarding</h2>
+<p>Expect questions about safeguarding and an enhanced DBS check. Complete safeguarding declarations carefully yourself, and explain any gaps in your employment history (<a href="employment-gaps">explaining gaps</a>).</p>
+<h2>4. Why this setting</h2>
+<p>Mention something specific about the nursery’s approach or values. Snapply fills your personal details, employment history and education from your CV, so you can spend more time on this part; you check and submit everything yourself.</p>
+"""),
+    ('security-officer-application', 'Security officer job applications (UK)',
+     'How to apply for security officer and door supervisor jobs: SIA licence, screening, shift patterns and what to put on the form.',
+     """
+<p>Security officer, door supervisor and CCTV roles in the UK usually require a licence from the Security Industry Authority (SIA), and employers screen applicants carefully.</p>
+<h2>1. Your SIA licence</h2>
+<p>Say which SIA licence you hold (for example Security Guarding, Door Supervision or CCTV) and its expiry date. If you are still training, say when you expect to receive it.</p>
+<h2>2. Screening and employment history</h2>
+<p>Security employers often screen several years of history and need to verify gaps. Give accurate dates for every job and explain gaps briefly (<a href="employment-history-application-form">employment history guide</a>).</p>
+<h2>3. Skills to evidence</h2>
+<ul>
+<li>Staying calm and resolving conflict.</li>
+<li>Following procedures, writing clear incident reports.</li>
+<li>Customer service — many sites are public-facing.</li>
+</ul>
+<h2>4. Shifts</h2>
+<p>Night, weekend and long shifts are common. Be clear about what you can work. Snapply fills the repeated parts of each form from your CV; you check and submit it yourself.</p>
+"""),
+    ('delivery-driver-application', 'Delivery driver job applications: what to include',
+     'Applying for delivery driver and courier jobs: licence details, driving history, shifts and the questions most forms ask.',
+     """
+<p>Delivery and courier roles are advertised by retailers, parcel companies, food delivery firms and agencies. Employers check your licence and reliability first.</p>
+<h2>1. Licence and driving history</h2>
+<p>Give your licence category (for example B for vans up to 3.5 tonnes) and how long you have held it. Many employers ask about penalty points and may check your record — answer accurately.</p>
+<h2>2. Employed, agency or self-employed</h2>
+<p>Read the advert carefully: some roles are employed, some through agencies, and some are self-employed with your own vehicle. The application questions differ for each.</p>
+<h2>3. Skills and examples</h2>
+<ul>
+<li>Time management and planning routes.</li>
+<li>Customer service on the doorstep.</li>
+<li>Safe loading and lifting.</li>
+</ul>
+<h2>4. Availability</h2>
+<p>Peak seasons such as Christmas need extra drivers, and shifts can start early. Snapply fills your details and work history from your CV on each application; you check every page and submit it yourself.</p>
+"""),
+    ('hospitality-job-application', 'Hospitality job applications: bar, restaurant and hotel jobs',
+     'How to apply for bar, waiting, kitchen and hotel jobs in the UK: availability, customer service examples and what managers look for.',
+     """
+<p>Pubs, restaurants, cafés and hotels hire all year, with peaks in summer and before Christmas. Managers read applications quickly, so make the key points easy to find.</p>
+<h2>1. Availability first</h2>
+<p>Evenings, weekends and bank holidays are the busiest shifts. Say clearly which days and times you can work.</p>
+<h2>2. Customer service and teamwork</h2>
+<p>Give a short example of serving customers under pressure, or working as part of a busy team. No hospitality experience? Retail, volunteering or events work show the same skills.</p>
+<h2>3. Certificates</h2>
+<p>Mention food hygiene certificates, a personal licence (for selling alcohol), or barista training if you have them.</p>
+<h2>4. Apply to several places</h2>
+<p>Hospitality roles fill fast. Snapply fills your contact details, work history and saved answers from your CV on each application form; you check it and press submit yourself. For a first job, see <a href="first-job-application-no-experience">applying with no experience</a>.</p>
 """),
 ]
 
