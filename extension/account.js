@@ -1,6 +1,7 @@
 // Account bar: sign-in, plan and AI allowance on the hosted service; server choice in Advanced.
 (function(){
   const API=()=>window.JobCopilotAPI;
+  let deletedNotice=false;   // shown once on the signed-out card right after Delete account worked
   const box=()=>document.getElementById('account');
   function button(text,onclick,cls=''){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls;b.onclick=onclick;return b}
   function line(text,cls='muted'){const d=document.createElement('div');d.className=cls;d.textContent=text;return d}
@@ -22,6 +23,7 @@
       const tips=document.createElement('label');tips.className='acct-tips';const tipsBox=document.createElement('input');tipsBox.type='checkbox';
       tipsBox.checked=!!(await chrome.storage.local.get('marketingOptIn')).marketingOptIn;tipsBox.onchange=()=>chrome.storage.local.set({marketingOptIn:tipsBox.checked});
       tips.append(tipsBox,' Email me job application tips and Snapply news (about twice a month, unsubscribe any time)');
+      if(deletedNotice){deletedNotice=false;b.append(line('✓ Your Snapply account, CV and saved answers have been deleted from our servers.','acct-deleted'))}
       b.append(line(guest?'Trying Snapply · 1 free application':'Try Snapply free · no account needed','acct-title'),
         line(guest?'Sign in with Google (free) to keep going: 5 applications a month, and the CV and answers you added stay with you.'
           :'Upload your CV below and fill one application. Sign in with Google (free) any time for 5 applications a month.'),
@@ -53,10 +55,15 @@
       button('Sign out',async()=>{await API().signOut();render()}),
       button('Delete account',async e=>{
         // Two-step confirmation inside the panel (no browser dialogs): first click arms, second deletes.
-        if(e.target.dataset.armed!=='1'){e.target.dataset.armed='1';e.target.textContent='Click again to delete your account, CV and saved answers';return}
-        try{await API().del('/v1/me');await chrome.storage.local.remove([await API().accountKey('browserAnswers'),await API().accountKey('browserReferees'),await API().accountKey('documentLibrary')]);await API().signOut();render()}
-        catch(err){b.append(line(err.message,'acct-status muted'))}
-      }));
+        // People read the armed state as "nothing happened" (GDPR request, 30 Nov 2026), so it is red and explained.
+        const btn=e.target;b.querySelector('.acct-status')?.remove();
+        if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.className='acct-danger';btn.textContent='Yes, delete my account, CV and saved answers';
+          b.append(line('Press the red button to confirm. This cannot be undone.','acct-status acct-warn'));return}
+        btn.disabled=true;btn.textContent='Deleting…';
+        try{await API().del('/v1/me');await chrome.storage.local.remove([await API().accountKey('browserAnswers'),await API().accountKey('browserReferees'),await API().accountKey('documentLibrary')]);await API().signOut();deletedNotice=true;render()}
+        catch(err){btn.disabled=false;btn.textContent='Yes, delete my account, CV and saved answers';
+          b.append(line(`Couldn't delete your account (${err.message}). Try again, or email hello@snapply.co.uk and we'll delete it for you.`,'acct-status acct-warn'))}
+      },'acct-delete'));
   }
   async function renderServer(){
     const sel=document.getElementById('serverChoice');if(!sel)return;
