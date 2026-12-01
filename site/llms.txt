@@ -8,6 +8,7 @@
 
 ## Guides
 
+- [Snapply for graduates: apply to more schemes, type less](https://snapply.co.uk/guides/snapply-for-graduates): Graduate scheme and internship forms ask for the same details every time. Snapply fills them from your CV so you can spend your time on the questions that get you hired.
 - [Free graduate application tracker](https://snapply.co.uk/guides/graduate-application-tracker): A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.
 - [Word and character counter for job applications](https://snapply.co.uk/guides/application-word-counter): Free word and character counter for supporting statements, cover letters and competency answers, with a limit check and a quick STAR structure check.
 - [Notice period calculator (UK)](https://snapply.co.uk/guides/notice-period-calculator): Free notice period calculator: enter the date you hand in your notice and your notice length to estimate your last working day and the earliest start date for a new job.

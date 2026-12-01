@@ -12,6 +12,27 @@ UPDATED = '1 December 2026'
 DATE_ISO = '2026-12-01'
 
 GUIDES = [
+    ('snapply-for-graduates', 'Snapply for graduates: apply to more schemes, type less',
+     'Graduate scheme and internship forms ask for the same details every time. Snapply fills them from your CV so you can spend your time on the questions that get you hired.',
+     """
+<p>Final-year students and new graduates often send dozens of applications. Every form asks for the same things: contact details, your degree with modules and grades, A-levels or equivalent, part-time jobs, your CV, notice and availability — before you even reach the questions that matter.</p>
+<h2>What Snapply fills for you</h2>
+<ul>
+<li>Personal and contact details, and your CV upload.</li>
+<li>Education: university, degree, grades and dates — plus school qualifications where the form asks.</li>
+<li>Work experience: part-time jobs, internships and placements with dates in the format the site accepts.</li>
+<li>Answers you gave before, such as right to work or availability, reused on the next form.</li>
+</ul>
+<h2>What stays yours</h2>
+<p>Motivation questions, competency answers and your final check. Snapply can draft cover letters and answers only from what is in your real CV, and it never presses submit — you review every page.</p>
+<h2>Free tools for your search</h2>
+<ul>
+<li><a href="graduate-application-tracker">Application tracker</a> — every employer, deadline and stage in one place.</li>
+<li><a href="application-word-counter">Word counter</a> — check answers against form limits.</li>
+<li><a href="graduate-scheme-application-timeline">When to apply</a>, <a href="graduate-online-tests">online tests</a>, <a href="graduate-video-interview">video interviews</a> and <a href="assessment-centre-tips">assessment centres</a>.</li>
+</ul>
+<p><a class="btn btn-dark" href="https://chromewebstore.google.com/detail/snapply/pbciplmicohoeflmnjapakibfgbmjcmb" target="_blank" rel="noopener">Add Snapply to Chrome — try it free</a></p>
+"""),
     ('graduate-application-tracker', 'Free graduate application tracker',
      'A free job application tracker for graduates: keep every employer, deadline, stage and next step in one table in your browser, and download it as a spreadsheet.',
      """
