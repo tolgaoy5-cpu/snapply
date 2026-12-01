@@ -195,6 +195,13 @@
         const r=await resolveCustomInput(el,value,canonical); results.push({canonical,...r});
       }
     }
+    // "Location (City)" / "What is your location?" boxes that suggest places as you type (Greenhouse, Ashby).
+    if(mem.location_city?.value){
+      for(const el of locationAutocompletes()){
+        const r=await resolveLocationInput(el,mem.location_city.value,mem.country?.value||'');
+        results.push({canonical:'location',...r});
+      }
+    }
     // Workday non-input dropdowns such as Phone Device Type.
     for(const v of (window.JobCopilotWorkday?.virtualControls?.()||[])){
       const item=mem[v.canonical] || (v.canonical==='phone_country_code'?mem.country:null);
@@ -203,6 +210,53 @@
       results.push({canonical:v.canonical,...r});
     }
     return {ok:true,results,filled:results.filter(x=>x.ok).length,review_required:results.filter(x=>!x.ok).length};
+  }
+
+  // Place-suggestion boxes: a combobox whose question asks for the applicant's city or location.
+  function questionText(el){
+    const own=[...(el.labels||[])].map(l=>l.innerText).join(' ')||el.getAttribute('aria-label')||
+      (el.getAttribute('aria-labelledby')||'').split(/\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' ');
+    if(own.trim())return own;
+    let p=el;for(let i=0;i<6&&p;i++){p=p.parentElement;const l=p?.querySelector('label');if(l&&!l.contains(el))return l.innerText}
+    return '';
+  }
+  function locationAutocompletes(){
+    return window.SnapplyDeep.all('input').filter(el=>el.offsetParent!==null&&!el.disabled&&
+      (el.getAttribute('role')==='combobox'||el.getAttribute('aria-autocomplete')==='list'||el.id==='candidate-location')&&
+      (el.id==='candidate-location'||/^\s*(?:what is your |your |current )?(?:location|city|town)\b|where are you (?:currently )?(?:based|located)|location \(city\)/i.test(questionText(el)))&&
+      !/employer|company|office|preferred|work location|job location|relocat/i.test(questionText(el))&&
+      !committedText(el));
+  }
+  function committedText(el){
+    // React-select (Greenhouse) shows the choice in a single-value element inside its control; others keep it in the input.
+    let shown=(el.closest('[class*=control]')?.querySelector('[class*=single-value],[class*=singleValue]')?.textContent||'').trim();
+    if(!shown){let c=el;for(let i=0;i<5&&c&&!shown;i++){c=c.parentElement;shown=(c?.querySelector('[class*=single-value],[class*=singleValue]')?.textContent||'').trim()}}
+    return shown||String(el.value||'').trim();
+  }
+  async function resolveLocationInput(el,city,country){
+    const want=norm(city);if(!want)return {ok:false,reason:'No city in the CV.'};
+    el.scrollIntoView({block:'center',inline:'nearest'});el.focus({preventScroll:true});
+    el.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,button:0}));el.click();
+    try{setNativeInputValue(el,city);}catch(_){el.value=city;el.dispatchEvent(new Event('input',{bubbles:true}))}
+    // Suggestions come from a places service: wait up to 3 s for them.
+    let pick=null;
+    const uk=/united kingdom|^uk$|england|scotland|wales|northern ireland/i.test(country||'')||!country;
+    for(let t=0;t<15&&!pick;t++){
+      await new Promise(r=>setTimeout(r,200));
+      const opts=window.SnapplyDeep.all('[role=option]').filter(o=>o.offsetParent!==null);
+      const first=o=>norm(String(o.textContent||'').split(',')[0]);
+      const same=opts.filter(o=>first(o)===want);
+      pick=same.find(o=>uk?/united kingdom|england|scotland|wales|\buk\b/i.test(o.textContent):norm(o.textContent).includes(norm(country)))||null;
+    }
+    if(!pick){dispatchKey(el,'Escape','Escape');return {ok:false,reason:'No matching place suggestion.'}}
+    const matched=String(pick.textContent||'').trim();
+    pick.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'mouse'}));
+    pick.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,button:0}));
+    pick.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,cancelable:true,button:0}));
+    pick.click();
+    await new Promise(r=>setTimeout(r,250));
+    const shown=committedText(el);
+    return norm(shown).includes(want)?{ok:true,method:'place_suggestion',matched,verified:true}:{ok:false,reason:'Place suggestion was not kept.'};
   }
 
   window.JobCopilotOptionResolver={applyConfirmed};

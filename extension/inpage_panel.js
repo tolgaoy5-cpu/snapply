@@ -29,8 +29,26 @@
     const found=detectNow();
     if(found!=='GENERIC')return openPanel(found);
     if(knownFields()>=3)return openPanel(found,!looksLikeJob());
-    if(++tries<15)setTimeout(waitForForm,1000);
+    if(++tries<15)return setTimeout(waitForForm,1000);
+    watchForLateForm();
   })();
+  // Forms that appear later: an "Apply" / "Join our team" button that opens the form in an overlay
+  // (Teamtailor), multi-step pages, or a user who reads the advert first. Re-check when the page changes,
+  // at most once a second, for 30 minutes.
+  function watchForLateForm(){
+    if(opened||!document.body)return;
+    let pending=false;const until=Date.now()+30*60*1000;
+    const obs=new MutationObserver(()=>{
+      if(pending)return;pending=true;
+      setTimeout(()=>{pending=false;
+        if(opened||Date.now()>until){obs.disconnect();return}
+        const found=detectNow();
+        if(found!=='GENERIC'){obs.disconnect();openPanel(found);return}
+        if(knownFields()>=3){obs.disconnect();openPanel(found,!looksLikeJob())}
+      },1000);
+    });
+    obs.observe(document.body,{childList:true,subtree:true});
+  }
   function openPanel(ats,collapsed=false){
   if(opened)return;opened=true;
 

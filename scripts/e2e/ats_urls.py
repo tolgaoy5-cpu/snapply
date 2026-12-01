@@ -25,6 +25,9 @@ COMPANIES = {
     'recruitee': ['pockit', 'tembo', 'nested', 'yoti', 'pushdoctor', 'cognism', 'sennder', 'fintern'],
     'smartrecruiters': ['BoschGroup', 'Wise', 'ServiceNow', 'Primark', 'Experian', 'Ubisoft2'],
     'teamtailor': ['career', 'huel', 'cazoo', 'yulife'],
+    'pinpoint': ['kaluza', 'lendable', 'perkbox', 'ravelin', 'unmind', 'spektrix'],
+    'bamboohr': ['bud', 'cuvva', 'synthesia'],
+    'breezy': ['bloom'],
     'personio': ['moneybox', 'paymentsense', 'bloom', 'thriva', 'cleo', 'kaluza', 'packfleet'],
 }
 
@@ -77,6 +80,25 @@ def teamtailor(c):
         link = re.search(r'<link>(.*?)</link>', item)
         if link and uk(item):
             yield link.group(1).strip()
+
+
+def pinpoint(c):
+    for j in get(f'https://{c}.pinpointhq.com/postings.json').get('data', []):
+        loc = j.get('location') or {}
+        if uk(f"{loc.get('city', '')} {loc.get('province', '')} {loc.get('name', '')}") or not loc:
+            yield j.get('url') or f'https://{c}.pinpointhq.com/postings/{j["id"]}'
+
+
+def bamboohr(c):
+    for j in get(f'https://{c}.bamboohr.com/careers/list').get('result', []):
+        loc = j.get('location') or {}
+        if uk(f"{loc.get('city')} {loc.get('state')} {(j.get('atsLocation') or {}).get('country')}") or j.get('isRemote'):
+            yield f'https://{c}.bamboohr.com/careers/{j["id"]}'
+
+
+def breezy(c):
+    for j in get(f'https://{c}.breezy.hr/json'):
+        yield j['url'].rstrip('/') + '/apply'   # any location: the form is what is tested
 
 
 def recruitee(c):

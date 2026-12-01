@@ -1,7 +1,7 @@
 const FIELD_RULES=[
  // "First and last name" must not be read as "last name".
  {key:'full_name',re:/first\s*(?:and|&|\+)\s*last\s*names?|^(?:applicant|candidate)'?s?\s+(?:full\s+)?name\b/i},
- {key:'headline',re:/^headline\b|^professional\s+headline\b/i},{key:'application_source',re:/how did you hear about us|application source|source of application|where (?:did )?you (?:hear|heard|see|saw|find|found)\b|where .*heard about/i},{key:'first_name',re:/^known as\b|preferred (?:first )?name/i},{key:'first_name',re:/first\s*name|forename|given\s*name/i},{key:'last_name',re:/last\s*name|surname|family\s*name/i},
+ {key:'headline',re:/^headline\b|^professional\s+headline\b/i},{key:'application_source',re:/how did you (?:first )?hear about (?:us|this (?:position|role|job|vacancy|opportunity)|the (?:position|role|job|vacancy))|how did you hear\b|application source|source of application|where (?:did )?you (?:hear|heard|see|saw|find|found)\b|where .*heard about/i},{key:'first_name',re:/^known as\b|preferred (?:first )?name/i},{key:'first_name',re:/first\s*name|forename|given\s*name/i},{key:'last_name',re:/last\s*name|surname|family\s*name/i},
  {key:'full_name',re:/^(?:(?:full|legal|your)\s*){1,2}name\b|^name\s*[✱*]?$/i},{key:'linkedin',re:/linked\s*in/i},{key:'github',re:/git\s*hub/i},{key:'website',re:/portfolio|personal\s*(?:web)?site|^(?:other\s+)?website|blog\b/i},{key:'location',re:/^(?!.*\b(?:city|town)\b)(?:.*current\s+location|location\b)|where\s+are\s+you\s+(?:currently\s+)?(?:based|located)|city\s*,\s*country/i},{key:'email',re:/e-?mail/i},{key:'phone_country_code',re:/country\s+phone\s+code/i},{key:'country',re:/^country(?:\s*code)?$/i},{key:'phone_device_type',re:/phone\s+device\s+type/i},{key:'phone_extension',re:/phone\s+extension/i},{key:'phone',re:/^(?!.*extension)(?!.*device).*?(?:phone\s*number|mobile(?:\s*number)?|telephone(?:\s*number)?|phone)$|^(?:preferred\s+|main\s+)?contact\s*(?:tel(?:ephone)?\s*)?(?:number|no\.?)$|^(?:mobile|tel|telephone|phone)(?:\s*(?:no\.?|number))?(?:\s*\(mobile\))?$/i},{key:'resume',re:/resume|cv|curriculum vitae/i},{key:'title',re:/^title(?:\s*\*)?|honou?rific|salutation/i},{key:'address',re:/address\s*(line)?\s*1|street\s*address/i},{key:'address_line2',re:/address\s*(line)?\s*2/i},{key:'address_line3',re:/address\s*(line)?\s*3/i},{key:'address_full',re:/^(?:(?:home|postal|current|residential|full|your|permanent)\s+)?address(?:\s*\([^)]*\))?$/i},
  {key:'region',re:/^region\b|^county\b/i},{key:'city',re:/\bcity\b|\btown\b/i},{key:'postcode',re:/post\s*code|postal\s*code/i},{key:'right_to_work',re:/right\s+to\s+work|work\s+authori[sz]ation/i},
  {key:'sponsorship',re:/sponsor|sponsorship|visa sponsorship/i},{key:'notice_period',re:/notice\s+period|available\s+to\s+start|when\s+(?:can|could|would)\s+you\s+start|earliest\s+start|availability\s+to\s+start/i},{key:'salary_expectation',re:/salary|compensation|pay expectation/i},
@@ -135,6 +135,15 @@ function currentJobValue(key,label,profile){
   const jobs=profile?.experience||[];const job=jobs.find(j=>/present|current|now/i.test(j.dates||''))||jobs[0];
   // Workable's "Headline" box: the current role, e.g. "Operations Manager at Acme Lettings".
   if(key==='headline')return job?.role?[job.role,job.employer].filter(Boolean).join(' at '):undefined;
+  // A single "College/University" box (BambooHR and other short forms; not an education history section):
+  // the CV's most recent place of study. Pages with several education text boxes are left to the history fillers
+  // (a "Highest education" list next to it is fine).
+  if(key==='education'&&/^\s*(?:college|university|school|institution)(?:\s*(?:\/|or|and)\s*(?:college|university|school|institution))?\b/i.test(label||'')){
+    const edu=(profile?.education||[])[0];
+    if(!edu?.institution)return undefined;
+    try{if(semanticElements().filter(el=>el.tagName!=='SELECT'&&canonical(textFor(el),el)==='education').length!==1)return undefined}catch(_){return undefined}
+    return edu.institution;
+  }
   if(!['job_title','employer'].includes(key)||!/\b(current|currently|most recent|present)\b/i.test(label||''))return undefined;
   return job?(key==='job_title'?job.role:job.employer)||undefined:undefined;
 }

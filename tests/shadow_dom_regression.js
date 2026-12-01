@@ -15,4 +15,9 @@ const host={id:'host',shadowRoot:inner};
 const doc={querySelectorAll:s=>s==='*'?[host]:[{id:'light'}]};
 global.window={};global.document=doc;eval(X('deep_dom.js'));
 assert.deepStrictEqual(window.SnapplyDeep.all('input').map(e=>e.id),['light','deep']);
+// Place-suggestion location boxes (Greenhouse "Location (City)", Ashby "What is your location?") get the CV's city.
+const resolver=X('option_resolver.js'),popup=X('popup.js');
+assert.ok(/memory\.location_city=\{value:city/.test(popup),'the CV city is offered to location boxes');
+assert.ok(/function resolveLocationInput/.test(resolver)&&/first\(o\)===want/.test(resolver),'a suggestion is picked only when its first part is exactly the city');
+assert.ok(/employer\|company\|office\|preferred\|work location\|job location\|relocat/.test(resolver),'job, office and relocation location questions are not answered with the home city');
 console.log('shadow DOM regression passed');

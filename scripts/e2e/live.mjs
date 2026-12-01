@@ -93,7 +93,9 @@ const FRAME_STATS = `(()=>{
     if(e.type==='checkbox'){fields.push({kind:'checkbox',label:lab(e),filled:e.checked});continue}
     if(e.type==='file'){fields.push({kind:'file',label:(lab(e)+' '+(e.parentElement?.innerText||'')).replace(/\\s+/g,' ').trim().slice(0,70),filled:e.files.length>0});continue}
     if(e.type==='password'){fields.push({kind:'password',label:lab(e),filled:!!e.value});continue}
-    fields.push({kind:e.tagName==='SELECT'?'select':'text',label:lab(e),filled:!!String(e.value||'').trim()});
+    // React-select comboboxes (Greenhouse Country, Location) keep the choice outside the input.
+    const picked=e.getAttribute('role')==='combobox'&&!!(e.closest('[class*=control]')?.querySelector('[class*=single-value],[class*=singleValue]')?.textContent||'').trim();
+    fields.push({kind:e.tagName==='SELECT'?'select':'text',label:lab(e),filled:picked||!!String(e.value||'').trim()});
   }
   // Upload widgets (Dropzone and others) take the file and swap in an empty input; the file name on the page shows it arrived.
   return {url:location.href,fields,cvShown:(document.body?.innerText||'').includes('Sam-Taylor-CV')};
@@ -130,7 +132,7 @@ async function checkSite(cdp, url) {
     const count = async () => (await stats()).reduce((n, st) => n + st.fields.length, 0);
     // A job advert page: follow its Apply link (a link, or a button outside any form) to the form.
     if (await count() < 3) {
-      const clicked = await evaluate(cdp, page, `(()=>{const c=[...document.querySelectorAll('a,button')].filter(a=>!a.closest('form')||a.tagName==='A').find(a=>/^\\s*(apply( now| online| for (this )?(job|position|role|vacancy))?|start (your )?application|i'?m interested)\\s*!?\\s*$/i.test(a.innerText||''));if(!c)return '';c.click();return (c.innerText||'').trim()})()`).catch(() => '');
+      const clicked = await evaluate(cdp, page, `(()=>{const c=[...document.querySelectorAll('a,button')].filter(a=>!a.closest('form')||a.tagName==='A').find(a=>/^\\s*(apply( now| online| for (this )?(job|position|role|vacancy))?|start (your )?application|i['’]?m interested|join (our|the) team)\\s*!?\\s*$/i.test(a.innerText||''));if(!c)return '';c.click();return (c.innerText||'').trim()})()`).catch(() => '');
       if (clicked) {res.notes.push(`followed "${clicked}"`); await sleep(9000)}
     }
     // The panel opens on its own on recognised pages; wait for it a little longer on slow ones.

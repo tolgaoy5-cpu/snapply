@@ -432,6 +432,8 @@ byId('fillAllSafe').onclick=async()=>{send('FILL_FX',{on:true}).catch(()=>{});tr
   // Country pickers (e.g. Greenhouse's phone country) use the CV's country when no answer is saved;
   // a UK mobile number means United Kingdom.
   if(!memory.country?.value){const c=p.country||(/^(?:\+44|0044|07)/.test(String(p.phone||'').replace(/\s/g,''))?'United Kingdom':'');if(c)memory.country={value:c,source:'profile'}}
+  // Place-suggestion location boxes (Greenhouse "Location (City)", Ashby "What is your location?") use the CV's city.
+  {const city=(p.city||String(p.location||'').split(',')[0]||'').trim();if(city)memory.location_city={value:city,source:'profile'}}
   // Workday's required "Phone Device Type": a UK mobile number (07…, +447…) is a Mobile.
   if(!memory.phone_device_type?.value&&/^(?:\+44|0044|0)7/.test(String(p.phone||'').replace(/\s/g,'')))memory.phone_device_type={value:'Mobile',source:'profile'};
   const options=await send('FILL_CONFIRMED_OPTIONS',{memory});
