@@ -23,6 +23,8 @@ COMPANIES = {
     'workable': ['starling-bank', 'pockit', 'lendable', 'zego', 'birdie', 'feedr', 'spektrix', 'carwow', 'thriva',
                  'housekeep', 'perkbox', 'patchwork-health', 'onecare', 'gousto', 'huel', 'bud', 'seedlegals', 'kroo', 'yapily', 'kitt'],
     'recruitee': ['pockit', 'tembo', 'nested', 'yoti', 'pushdoctor', 'cognism', 'sennder', 'fintern'],
+    'smartrecruiters': ['BoschGroup', 'Wise', 'ServiceNow', 'Primark', 'Experian', 'Ubisoft2'],
+    'teamtailor': ['career', 'huel', 'cazoo', 'yulife'],
     'personio': ['moneybox', 'paymentsense', 'bloom', 'thriva', 'cleo', 'kaluza', 'packfleet'],
 }
 
@@ -60,6 +62,21 @@ def workable(c):
     for j in get(f'https://apply.workable.com/api/v1/widget/accounts/{c}').get('jobs', []):
         if uk(f"{j.get('city')} {j.get('country')}"):
             yield f"https://apply.workable.com/{c}/j/{j['shortcode']}/apply/"
+
+
+def smartrecruiters(c):
+    for j in get(f'https://api.smartrecruiters.com/v1/companies/{c}/postings?country=gb&limit=20').get('content', []):
+        yield f"https://jobs.smartrecruiters.com/{c}/{j['id']}"
+
+
+def teamtailor(c):
+    import re
+    req = urllib.request.Request(f'https://{c}.teamtailor.com/jobs.rss', headers={'User-Agent': 'Mozilla/5.0'})
+    xml = urllib.request.urlopen(req, timeout=15).read().decode('utf-8', 'replace')
+    for item in re.findall(r'<item>(.*?)</item>', xml, re.S):
+        link = re.search(r'<link>(.*?)</link>', item)
+        if link and uk(item):
+            yield link.group(1).strip()
 
 
 def recruitee(c):
