@@ -1,4 +1,4 @@
-"""Free plan: 5 applications a month; every page of one application counts once; Pro is unlimited."""
+"""Free plan: 1 application a month (5 until 1 Dec 2026); every page of one application counts once; Pro is unlimited."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os, sys
@@ -17,16 +17,15 @@ with TemporaryDirectory() as td:
     assert k('https://jobs.lever.co/acme/abc-123/apply') == k('https://jobs.lever.co/acme/abc-123')
 
     free = accounts.user_id_for('free-user'); accounts.save_account(free, {'email': 'f@example.com', 'plan': 'free'})
-    for i in range(5):
-        u = accounts.record_application(free, f'https://jobs.lever.co/acme/job-{i}/apply')
-        assert u['counted'] and u['applications_used'] == i + 1
+    u = accounts.record_application(free, 'https://jobs.lever.co/acme/job-0/apply')
+    assert u['counted'] and u['applications_used'] == 1
     # Revisiting a counted application (another page/step) is free.
-    assert not accounts.record_application(free, 'https://jobs.lever.co/acme/job-2')['counted']
+    assert not accounts.record_application(free, 'https://jobs.lever.co/acme/job-0')['counted']
     try:
         accounts.record_application(free, 'https://jobs.lever.co/acme/job-6/apply'); raise SystemExit('limit not enforced')
     except accounts.QuotaError as e:
-        assert '5 free applications' in str(e)
-    assert accounts.public_account(free)['applications_used'] == 5 and accounts.public_account(free)['applications_limit'] == 5
+        assert 'free application this month' in str(e) and 'Pro' in str(e)
+    assert accounts.public_account(free)['applications_used'] == 1 and accounts.public_account(free)['applications_limit'] == 1
 
     pro = accounts.user_id_for('pro-user'); accounts.save_account(pro, {'email': 'p@example.com', 'plan': 'pro'})
     for i in range(12):
@@ -48,8 +47,7 @@ print('origin policy ok')
 td2 = TemporaryDirectory(); os.environ['JOB_COPILOT_DATA_DIR'] = td2.name
 free = accounts.user_id_for('free-user'); accounts.save_account(free, {'email': 'f@example.com', 'plan': 'free'})
 pro = accounts.user_id_for('pro-user'); accounts.save_account(pro, {'email': 'p@example.com', 'plan': 'pro'})
-for i in range(5):
-    accounts.record_application(free, f'https://jobs.lever.co/acme/job-{i}/apply')
+accounts.record_application(free, 'https://jobs.lever.co/acme/job-0/apply')
 os.environ.update({'SNAPPLY_MODE': 'cloud', 'SNAPPLY_SECRET': 'x' * 40})
 from fastapi.testclient import TestClient
 import server

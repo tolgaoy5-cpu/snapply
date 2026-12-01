@@ -477,7 +477,7 @@ GUIDES = [
 <li><b>You stay in control:</b> it never presses submit.</li>
 </ul>
 <h2>Price</h2>
-<p>Snapply is free for 5 applications a month. Pro plans add unlimited applications and cover letters.</p>
+<p>Snapply is free to try on one application a month. Pro plans (from £3.99 a week) add unlimited applications and cover letters.</p>
 <p>Whichever tool you use, check every page before submitting — see <a href="autofill-job-applications">how to autofill job applications safely</a>.</p>
 """),
     ('best-way-to-fill-job-applications-uk', 'The fastest way to fill in job applications in the UK',
@@ -489,7 +489,7 @@ GUIDES = [
 <h2>2. A master document (free)</h2>
 <p>One document with every job’s dates and duties, qualifications, referees and your standard answers. Reliable, but you still copy and paste every field.</p>
 <h2>3. A job application autofill extension</h2>
-<p>Reads your CV and fills the long parts of the form. <a href="/?utm_source=guide">Snapply</a> is one built for UK forms: it fills contact details, every job and qualification row (NHS Jobs, TRAC, Workday and more), attaches your CV and reuses answers you gave before. It never submits for you and never fills equality or legal questions on its own. Free for 5 applications a month.</p>
+<p>Reads your CV and fills the long parts of the form. <a href="/?utm_source=guide">Snapply</a> is one built for UK forms: it fills contact details, every job and qualification row (NHS Jobs, TRAC, Workday and more), attaches your CV and reuses answers you gave before. It never submits for you and never fills equality or legal questions on its own. Try it free on one application.</p>
 <h2>What still needs you</h2>
 <ul>
 <li>Tailoring the supporting statement or cover letter to the advert (<a href="uk-cover-letter">cover letter guide</a>).</li>
@@ -562,7 +562,7 @@ GUIDES = [
 ]
 
 CTA = """<div class="cta-card"><b>Fill applications from your CV in one click</b>
-<p>Snapply is a Chrome extension that fills job applications from your CV, remembers your answers and drafts cover letters from your real experience. You review everything and press submit yourself. Free for 5 applications a month.</p>
+<p>Snapply is a Chrome extension that fills job applications from your CV, remembers your answers and drafts cover letters from your real experience. You review everything and press submit yourself. Try it free on one application.</p>
 <a class="btn btn-dark" href="/?utm_source=guide">Try Snapply free</a></div>"""
 
 
@@ -610,7 +610,7 @@ def main():
     urls = ['', 'guides/', *[f'guides/{s}' for s, *_ in GUIDES], 'privacy', 'terms']
     (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{DATE_ISO}</lastmod></url>\n' for u in urls) + '</urlset>\n')
-    llms = ['# Snapply', '', '> Snapply is a Chrome extension for UK job seekers. It fills job application forms from your CV (personal details, work history, education, CV upload and saved answers such as notice period and right to work), drafts cover letters only from your real CV, and never submits for you. Works on Workday, Greenhouse, Lever, Ashby, Workable, Teamtailor, TalentLink, NHS Jobs and TRAC. Free for 5 applications a month; paid Pro plans for more.', '',
+    llms = ['# Snapply', '', '> Snapply is a Chrome extension for UK job seekers. It fills job application forms from your CV (personal details, work history, education, CV upload and saved answers such as notice period and right to work), drafts cover letters only from your real CV, and never submits for you. Works on Workday, Greenhouse, Lever, Ashby, Workable, Teamtailor, TalentLink, NHS Jobs and TRAC. Free to try on one application a month; Pro (from £3.99 a week) for unlimited applications.', '',
             '- [Homepage](https://snapply.co.uk/): what Snapply does, pricing and FAQ', '- [Chrome Web Store](https://chromewebstore.google.com/detail/snapply/pbciplmicohoeflmnjapakibfgbmjcmb)', '- [Privacy policy](https://snapply.co.uk/privacy)', '', '## Guides', '']
     llms += [f'- [{t}]({BASE}/guides/{sl}): {d}' for sl, t, d, _ in GUIDES]
     (SITE / 'llms.txt').write_text('\n'.join(llms) + '\n')

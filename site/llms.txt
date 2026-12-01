@@ -1,6 +1,6 @@
 # Snapply
 
-> Snapply is a Chrome extension for UK job seekers. It fills job application forms from your CV (personal details, work history, education, CV upload and saved answers such as notice period and right to work), drafts cover letters only from your real CV, and never submits for you. Works on Workday, Greenhouse, Lever, Ashby, Workable, Teamtailor, TalentLink, NHS Jobs and TRAC. Free for 5 applications a month; paid Pro plans for more.
+> Snapply is a Chrome extension for UK job seekers. It fills job application forms from your CV (personal details, work history, education, CV upload and saved answers such as notice period and right to work), drafts cover letters only from your real CV, and never submits for you. Works on Workday, Greenhouse, Lever, Ashby, Workable, Teamtailor, TalentLink, NHS Jobs and TRAC. Free to try on one application a month; Pro (from £3.99 a week) for unlimited applications.
 
 - [Homepage](https://snapply.co.uk/): what Snapply does, pricing and FAQ
 - [Chrome Web Store](https://chromewebstore.google.com/detail/snapply/pbciplmicohoeflmnjapakibfgbmjcmb)

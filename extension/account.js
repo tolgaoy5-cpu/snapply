@@ -25,8 +25,8 @@
       tips.append(tipsBox,' Email me job application tips and Snapply news (about twice a month, unsubscribe any time)');
       if(deletedNotice){deletedNotice=false;b.append(line('✓ Your Snapply account, CV and saved answers have been deleted from our servers.','acct-deleted'))}
       b.append(line(guest?'Trying Snapply · 1 free application':'Try Snapply free · no account needed','acct-title'),
-        line(guest?'Sign in with Google (free) to keep going: 5 applications a month, and the CV and answers you added stay with you.'
-          :'Upload your CV below and fill one application. Sign in with Google (free) any time for 5 applications a month.'),
+        line(guest?'Sign in with Google (free) so the CV and answers you added stay with you. Pro gives unlimited applications.'
+          :'Upload your CV below and fill one application free. Sign in with Google (free) any time to keep your CV and answers.'),
         button('Sign in with Google',async e=>{e.target.disabled=true;try{await API().signIn();if(tipsBox.checked){try{await API().post('/v1/me/marketing',{opt_in:true})}catch(_){}}await chrome.storage.local.remove('marketingOptIn');render();window.dispatchEvent(new Event('snapply-signed-in'))}catch(err){b.append(line(err.message,'acct-status muted'));e.target.disabled=false}},'primary-small'),tips,code);
       return;
     }

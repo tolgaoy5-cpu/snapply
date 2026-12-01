@@ -44,7 +44,7 @@ with TemporaryDirectory() as td:
     uid = accounts.user_id_for('g-1')
     assert (accounts.user_dir(uid) / 'saved_cv.bin').read_bytes() == b'%PDF fake cv'
     assert json.loads((accounts.user_dir(uid) / 'state.json').read_text())['master_profile']['full_name'] == 'Sam Taylor'
-    assert real['plan'] == 'free' and real['guest'] is False and real['applications_used'] == 1 and real['applications_limit'] == 5
+    assert real['plan'] == 'free' and real['guest'] is False and real['applications_used'] == 1 and real['applications_limit'] == 1
     assert not gdir.exists(), 'guest data left behind after sign-in'
 
     # 5. An existing account that already has a CV keeps its own data

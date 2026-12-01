@@ -156,8 +156,8 @@ def save_account(uid: str, account: dict[str, Any]) -> dict[str, Any]:
         return account
 
 
-GUEST_LIMIT_MESSAGE = ("That was your free try. Sign in with Google to keep going: it's free, gives you "
-                       "5 applications a month and keeps the CV and answers you've already added.")
+GUEST_LIMIT_MESSAGE = ("That was your free application. Sign in with Google to keep the CV and answers you've added, "
+                       "then upgrade to Pro (from £3.99 a week) for unlimited applications.")
 GUEST_DAYS = 30
 
 
@@ -255,7 +255,7 @@ def _month() -> str:
 APPLICATION_LIMITS: dict[str, int | None] = {
     # Trying Snapply before signing in: one application, then sign in with Google to keep going.
     "guest": 1,
-    "free": int(os.environ.get("SNAPPLY_FREE_APPLICATIONS_PER_MONTH", "5")),
+    "free": int(os.environ.get("SNAPPLY_FREE_APPLICATIONS_PER_MONTH", "1")),   # 1 Dec 2026: was 5
     "pro": None,
 }
 
@@ -299,8 +299,9 @@ def record_application(uid: str | None, url: str) -> dict[str, Any]:
         if new and limit is not None and len(seen) >= limit:
             if plan_of(account) == "guest":
                 raise QuotaError(GUEST_LIMIT_MESSAGE)
-            raise QuotaError(f"You have used your {limit} free applications this month. "
-                             "Upgrade to Pro for unlimited applications.")
+            raise QuotaError(("You have used your free application this month. " if limit == 1 else
+                              f"You have used your {limit} free applications this month. ")
+                             + "Upgrade to Pro (from £3.99 a week) for unlimited applications.")
         if new:
             seen.append(key)
             for old in sorted(usage)[:-3]:
